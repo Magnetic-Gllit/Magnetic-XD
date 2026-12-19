@@ -339,22 +339,6 @@
         <button class="btn" onclick="sendReply('where is the diary password?')">Ask: "where is the diary pw?"</button>
       </div>
 
-    // List of surprised reaction from bel-bel!
-    const belQuestions = [
-    "why u wanna know?"
-    ];
-
-    function sendReply(question) {
-      let chatLog = document.getElementById("chat-log");
-      
-      // Shows what the visitor clicked
-      chatLog.innerHTML += "<p><b>visitor:</b> " + question + "</p>";
-
-      // Makes bel-bel reply after a tiny half-second pause (feels like real typing!)
-      setTimeout(() => {
-        chatLog.innerHTML += "<p><b>bel-bel✨:</b> " + randomReply + "</p>";
-        chatLog.scrollTop = chatLog.scrollHeight;
-      }, 500);
   <!-- Gallery (Your Artwork!) -->
   <div id="gallery-win" class="window app-window">
     <div class="title-bar">
