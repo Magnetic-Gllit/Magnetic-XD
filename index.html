@@ -141,6 +141,15 @@
       margin-bottom: 10px;
     }
 
+    .art-img {
+      width: 100%;
+      border-top: 2px solid #8a4b66;
+      border-left: 2px solid #8a4b66;
+      border-right: 2px solid #ffffff;
+      border-bottom: 2px solid #ffffff;
+      margin-top: 6px;
+    }
+
     /* Taskbar */
     .taskbar {
       position: fixed;
@@ -236,7 +245,7 @@
 
   <!-- 3. Pop-Up App Windows -->
 
-  <!-- Wonder-link (Seclink style private portal / clues hub) -->
+  <!-- Wonder-link -->
   <div id="wonderlink-win" class="window app-window">
     <div class="title-bar">
       <span>Wonder-link // Private Network</span>
@@ -253,7 +262,7 @@
     </div>
   </div>
 
-  <!-- Wonderland (Palster style social page) -->
+  <!-- Wonderland -->
   <div id="wonderland-win" class="window app-window">
     <div class="title-bar">
       <span>Wonderland.net</span>
@@ -262,17 +271,17 @@
     <div class="window-body" style="text-align: left;">
       <div class="retro-card">
         <b>@magnetic_xd</b> (Online)<br>
-        <b>Bio:</b> will
+        <b>Bio:</b> i think singing and dancing is both a sport and part of the arts
       </div>
       <p><b>Recent Posts:</b></p>
-      <p>&gt; listening to Do the dance by ILLIT on repeat today! also thinking  👀👀👀</p>
+      <p>&gt; listening to Do the dance by ILLIT on repeat today! also thinking 👀👀👀</p>
       <p>&gt; drew a oc today dont really like it ngl. 😖😖😖</p>
       <p>&gt; hanging out w/ my bff 4evaaaa today!(ily girly!)</p>
       <p>&gt; anyone have song recs i want to listen to more j-pop!✨</p>
     </div>
   </div>
 
-  <!-- I-T-M (In The Moment - MySpace style profile) -->
+  <!-- I-T-M (In The Moment) -->
   <div id="itm-win" class="window app-window">
     <div class="title-bar">
       <span>I-T-M // In The Moment</span>
@@ -303,13 +312,13 @@
         <p><b>bel-bel✨:</b> ughhhhh kk wanna hang out later and study for the test this week</p>
         <p><b>me/wonhee-fan🪽:</b> which testttttt?</p>
         <p><b>bel-bel✨:</b> the math one girly wheres ur brain🙄🙄🙄</p>
-        <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (the number of members in my fav kpop group)-(my 4th fav kpop group)-(my lucky number)</p>
+        <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (the number of members in my fav kpop group)-(track 3 artist on my playlist)-(my lucky number)</p>
       </div>
       <p style="font-size: 17px; color: #8a4b66;">Status: bel-bel✨ is offline</p>
     </div>
   </div>
 
-  <!-- Gallery -->
+  <!-- Gallery (Your Artwork!) -->
   <div id="gallery-win" class="window app-window">
     <div class="title-bar">
       <span>Gallery &amp; Photos</span>
@@ -318,13 +327,14 @@
     <div class="window-body">
       <p>Saved Artworks:</p>
       <div class="retro-card" style="text-align: center;">
-        <p><b>sketch_01.png</b></p>
-        <p style="font-size: 18px;">[Add a description of your art or upload a photo to GitHub and put &lt;img src="filename.jpg" style="width:100%"&gt; here]</p>
+        <p><b>IMG_2551.jpeg</b></p>
+        <img src="IMG_2551.jpeg" alt="My digital drawing" class="art-img">
+        <p style="font-size: 18px; margin-bottom: 0;">my digital drawing! (september 19 2024)</p>
       </div>
     </div>
   </div>
 
-  <!-- Playlist (Clue #2: Track 3 artist = IVE) -->
+  <!-- Playlist -->
   <div id="playlist-win" class="window app-window">
     <div class="title-bar">
       <span>Playlist.wav</span>
@@ -339,7 +349,7 @@
     </div>
   </div>
 
-  <!-- Diary (Locked Entry 02) -->
+  <!-- Diary (Locked Entry 02: 5-ive-07) -->
   <div id="diary-win" class="window app-window">
     <div class="title-bar">
       <span>Diary</span>
@@ -354,7 +364,7 @@
       <div id="diary-locked" style="text-align: center;">
         <p><b>Entry 02 [LOCKED]</b></p>
         <p style="font-size: 18px;">Clue: [my fav kpop group amount of members]-[track 3 artist]-[lucky number in wonder-link]</p>
-        <input type="password" id="diary-pw" placeholder="xx-xxx-xx">
+        <input type="password" id="diary-pw" placeholder="x-xxx-xx">
         <br><br>
         <button class="btn" onclick="unlockDiary()">Open Entry 02</button>
         <p id="diary-error" style="color: #a61c4c;"></p>
@@ -362,39 +372,47 @@
 
       <div id="diary-unlocked" style="display: none;">
         <p><b>Entry 02 [UNLOCKED]:</b></p>
-        <p>hi diary!,
-        i was really tired recently and i feel duzzy i shoud go to the docter...
-        update: i went and i have to much stress he said>:</p>
+        <p>hi diary!,<br>i was really tired recently and i feel dizzy i should go to the doctor...<br>update: i went and i have too much stress he said &gt;:</p>
       </div>
     </div>
   </div>
 
-  <!-- Trash (Clue #1: Day = 19 + glitch note) -->
+  <!-- Trash -->
   <div id="trash-win" class="window app-window">
     <div class="title-bar">
       <span>Trash</span>
       <button class="close-btn" onclick="closeApp('trash-win')">X</button>
     </div>
-    <div class="window-body">
+    <div class="window-body" style="text-align: left;">
       <p>i made my first digital drawing today! ahhh its so ugly not going to lie. - september 19 2024</p>
-      <p style="color: #a61c4c; font-size: 18px;">[ERROR: IMG_2551.jpeg corrupted]</p>   
-      <p> notes for math:
-        Percentages work both ways. X% of Y is the exact same thing as Y% of X. Stuck on 8% of 50? Just flip it to 50% of 8, which is 4. Same thing with 16% of 25—flip it to 25% of 16 and you get 4 immediately.
-To divide by 5 without actually dividing, just double the number and move the decimal point one spot to the left. For 235 ÷ 5, double 235 to get 470, move the decimal, and the answer is 47. Multiplying by 5 is just the reverse: cut the number in half and add a zero (or move the decimal right).
-For an easy square root estimate, find the closest square you already know. Say you need the square root of 52. You know 7² is 49. Take the leftover 3 and put it over double your base number (2 × 7 = 14). So it is roughly 7 + 3/14, which is about 7.21. The real answer is 7.211.
-You can check if a massive number divides cleanly in seconds. For 3 or 9, add all the digits together; if the sum divides by 3 or 9, the whole number does. For 4, only look at the last two digits—if they divide by 4, the entire number does because 100 is always divisible by 4. For 6, just check if it is even and passes the 3 rule.
-That old algebra formula (a - b)(a + b) = a² - b² is actually a mental math shortcut. Whenever two numbers have an easy middle number, use it. For 19 × 21, think of it as (20 - 1)(20 + 1), which is 20² - 1², or 400 - 1 = 399. Same for 27 × 33: 30² - 3² = 900 - 9 = 891.
-Keep a quick sanity check in mind for decimals. Multiplying by a number smaller than 1 makes things smaller (10 × 0.5 = 5). Dividing by a number smaller than 1 makes things bigger (10 ÷ 0.5 = 20, because twenty halves fit inside 10). Also remember that multiplication and division are tied in priority, and addition and subtraction are tied—you just solve them left to right.
-Never calculate awkward percentages directly. Always grab 10% first by moving the decimal point left one spot, then build from there. 5% is just half of that 10%. 15% is your 10% plus half of it. 30% is just your 10% tripled.
-Squaring any number that ends in 5 takes two seconds. Take the number before the 5, multiply it by the next whole number up, and tack 25 onto the end. For 75², do 7 × 8 = 56, stick 25 on the back, and you have 5,625.
-Multiplying any two-digit number by 11 is just splitting and adding. Pull the two digits apart and put their sum in the middle. For 43 × 11, 4 + 3 = 7, so put 7 in the middle to get 473. If the middle numbers add up to 10 or more, just carry the 1 to the first digit.</p>
-      
+      <p style="color: #a61c4c; font-size: 18px;">[ERROR: backup file corrupted]</p>
+      <hr style="border: 1px solid #8a4b66;">
+      <p><b>notes for math:</b></p>
+      <p style="font-size: 18px;">Percentages work both ways. X% of Y is the exact same thing as Y% of X. Stuck on 8% of 50? Just flip it to 50% of 8, which is 4. Same thing with 16% of 25—flip it to 25% of 16 and you get 4 immediately.</p>
+      <p style="font-size: 18px;">To divide by 5 without actually dividing, just double the number and move the decimal point one spot to the left. For 235 ÷ 5, double 235 to get 470, move the decimal, and the answer is 47. Multiplying by 5 is just the reverse: cut the number in half and add a zero (or move the decimal right).</p>
+      <p style="font-size: 18px;">For an easy square root estimate, find the closest square you already know. Say you need the square root of 52. You know 7² is 49. Take the leftover 3 and put it over double your base number (2 × 7 = 14). So it is roughly 7 + 3/14, which is about 7.21. The real answer is 7.211.</p>
+      <p style="font-size: 18px;">You can check if a massive number divides cleanly in seconds. For 3 or 9, add all the digits together; if the sum divides by 3 or 9, the whole number does. For 4, only look at the last two digits—if they divide by 4, the entire number does because 100 is always divisible by 4. For 6, just check if it is even and passes the 3 rule.</p>
+      <p style="font-size: 18px;">That old algebra formula (a - b)(a + b) = a² - b² is actually a mental math shortcut. Whenever two numbers have an easy middle number, use it. For 19 × 21, think of it as (20 - 1)(20 + 1), which is 20² - 1², or 400 - 1 = 399. Same for 27 × 33: 30² - 3² = 900 - 9 = 891.</p>
+      <p style="font-size: 18px;">Keep a quick sanity check in mind for decimals. Multiplying by a number smaller than 1 makes things smaller (10 × 0.5 = 5). Dividing by a number smaller than 1 makes things bigger (10 ÷ 0.5 = 20, because twenty halves fit inside 10).</p>
+      <p style="font-size: 18px;">Never calculate awkward percentages directly. Always grab 10% first by moving the decimal point left one spot, then build from there. 5% is just half of that 10%. 15% is your 10% plus half of it. 30% is just your 10% tripled.</p>
+      <p style="font-size: 18px;">Squaring any number that ends in 5 takes two seconds. Take the number before the 5, multiply it by the next whole number up, and tack 25 onto the end. For 75², do 7 × 8 = 56, stick 25 on the back, and you have 5,625.</p>
+      <p style="font-size: 18px;">Multiplying any two-digit number by 11 is just splitting and adding. Pull the two digits apart and put their sum in the middle. For 43 × 11, 4 + 3 = 7, so put 7 in the middle to get 473. If the middle numbers add up to 10 or more, just carry the 1 to the first digit.</p>
+    </div>
+  </div>
+
+  <!-- Pop-Up Start Menu -->
+  <div id="start-menu" class="window" style="display: none; position: fixed; bottom: 42px; left: 8px; width: 190px; z-index: 60;">
+    <div class="title-bar"><span>Magnetic-XD OS</span></div>
+    <div style="display: flex; flex-direction: column; padding: 6px; gap: 6px;">
+      <button class="btn" onclick="openApp('itm-win'); toggleStart()">I-T-M Profile</button>
+      <button class="btn" onclick="openApp('diary-win'); toggleStart()">Diary</button>
+      <button class="btn" onclick="lockOS()">Lock Computer</button>
     </div>
   </div>
 
   <!-- 4. Bottom Taskbar -->
   <div class="taskbar">
-    <button class="btn" onclick="openApp('itm-win')">Start</button>
+    <button class="btn" onclick="toggleStart()">Start</button>
     <span id="clock">12:00 PM</span>
   </div>
 
@@ -411,7 +429,7 @@ Multiplying any two-digit number by 11 is just splitting and adding. Pull the tw
 
     function unlockDiary() {
       let pw = document.getElementById("diary-pw").value.toLowerCase();
-      if (pw === "19-ive-07") {
+      if (pw === "5-ive-07") {
         document.getElementById("diary-locked").style.display = "none";
         document.getElementById("diary-unlocked").style.display = "block";
       } else {
@@ -427,6 +445,17 @@ Multiplying any two-digit number by 11 is just splitting and adding. Pull the tw
 
     function closeApp(winId) {
       document.getElementById(winId).style.display = "none";
+    }
+
+    function toggleStart() {
+      let menu = document.getElementById("start-menu");
+      menu.style.display = (menu.style.display === "none") ? "block" : "none";
+    }
+
+    function lockOS() {
+      document.getElementById("start-menu").style.display = "none";
+      document.getElementById("pw-input").value = "";
+      document.getElementById("login-screen").style.display = "flex";
     }
 
     setInterval(() => {
