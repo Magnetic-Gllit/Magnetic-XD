@@ -12,7 +12,7 @@
       overflow: hidden;
       background-color: #f4c2d7;
       font-family: 'VT323', monospace;
-      font-size: 22px;
+      font-size: 21px;
       color: #2b192e;
       user-select: none;
     }
@@ -35,9 +35,9 @@
       border-left: 3px solid #ffffff;
       border-right: 3px solid #8a4b66;
       border-bottom: 3px solid #8a4b66;
-      width: 340px;
-      max-width: 90vw;
-      max-height: 75vh;
+      width: 350px;
+      max-width: 92vw;
+      max-height: 76vh;
       overflow-y: auto;
     }
 
@@ -50,6 +50,7 @@
       align-items: center;
       position: sticky;
       top: 0;
+      z-index: 5;
     }
 
     .close-btn {
@@ -66,17 +67,17 @@
     }
 
     .window-body {
-      padding: 18px;
+      padding: 16px;
       text-align: center;
     }
 
-    /* Desktop icons */
+    /* 2-Column Desktop Icon Grid */
     .desktop-icons {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-      width: 115px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 100px);
+      gap: 18px 14px;
+      width: fit-content;
     }
 
     .icon {
@@ -86,13 +87,13 @@
     }
 
     .icon:hover {
-      background-color: rgba(255, 255, 255, 0.4);
+      background-color: rgba(255, 255, 255, 0.45);
     }
 
     .pixel-box {
       width: 38px;
       height: 38px;
-      margin: 0 auto 6px auto;
+      margin: 0 auto 5px auto;
       background-color: #fff8fb;
       border-top: 3px solid #ffffff;
       border-left: 3px solid #ffffff;
@@ -101,7 +102,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 16px;
       color: #b85d84;
     }
 
@@ -109,17 +110,35 @@
       background-color: #fff8fb;
       padding: 1px 5px;
       border: 1px solid #8a4b66;
-      font-size: 18px;
+      font-size: 16px;
+      display: inline-block;
     }
 
     /* Pop-up windows */
     .app-window {
       display: none;
       position: fixed;
-      top: 48%;
+      top: 47%;
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 10;
+    }
+
+    /* Inner boxes for profiles and chat */
+    .retro-card {
+      border: 2px dashed #b85d84;
+      background-color: #ffeaf2;
+      padding: 10px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .chat-box {
+      border: 2px solid #8a4b66;
+      background-color: #ffffff;
+      padding: 10px;
+      text-align: left;
+      margin-bottom: 10px;
     }
 
     /* Taskbar */
@@ -140,26 +159,17 @@
 
     .btn, input {
       font-family: 'VT323', monospace;
-      font-size: 20px;
+      font-size: 19px;
       background-color: #fff8fb;
       color: #2b192e;
       border-top: 2px solid #ffffff;
       border-left: 2px solid #ffffff;
       border-right: 2px solid #8a4b66;
       border-bottom: 2px solid #8a4b66;
-      padding: 3px 10px;
+      padding: 3px 9px;
     }
 
-    .btn {
-      cursor: pointer;
-    }
-
-    .btn:active {
-      border-top: 2px solid #8a4b66;
-      border-left: 2px solid #8a4b66;
-      border-right: 2px solid #ffffff;
-      border-bottom: 2px solid #ffffff;
-    }
+    .btn { cursor: pointer; }
   </style>
 </head>
 <body>
@@ -181,60 +191,169 @@
     </div>
   </div>
 
-  <!-- 2. Desktop Icons -->
+  <!-- 2. Desktop Icons (All 8 Apps in 2 Columns) -->
   <div class="desktop-icons">
-    <div class="icon" onclick="openApp('about-win')">
-      <div class="pixel-box">PC</div>
-      <span class="icon-label">about_me.exe</span>
+    <div class="icon" onclick="openApp('wonderlink-win')">
+      <div class="pixel-box">LNK</div>
+      <span class="icon-label">Wonder-link</span>
+    </div>
+
+    <div class="icon" onclick="openApp('wonderland-win')">
+      <div class="pixel-box">WLD</div>
+      <span class="icon-label">Wonderland</span>
+    </div>
+
+    <div class="icon" onclick="openApp('itm-win')">
+      <div class="pixel-box">ITM</div>
+      <span class="icon-label">I-T-M</span>
+    </div>
+
+    <div class="icon" onclick="openApp('msg-win')">
+      <div class="pixel-box">MSG</div>
+      <span class="icon-label">Messenger</span>
+    </div>
+
+    <div class="icon" onclick="openApp('gallery-win')">
+      <div class="pixel-box">IMG</div>
+      <span class="icon-label">Gallery</span>
+    </div>
+
+    <div class="icon" onclick="openApp('playlist-win')">
+      <div class="pixel-box">WAV</div>
+      <span class="icon-label">Playlist</span>
     </div>
 
     <div class="icon" onclick="openApp('diary-win')">
       <div class="pixel-box">TXT</div>
-      <span class="icon-label">diary.txt</span>
-    </div>
-
-    <div class="icon" onclick="openApp('music-win')">
-      <div class="pixel-box">WAV</div>
-      <span class="icon-label">playlist</span>
+      <span class="icon-label">Diary</span>
     </div>
 
     <div class="icon" onclick="openApp('trash-win')">
       <div class="pixel-box">DEL</div>
-      <span class="icon-label">trash</span>
+      <span class="icon-label">Trash</span>
     </div>
   </div>
 
-  <!-- 3. Pop-Up Windows -->
-  <!-- Clue #3 is hidden here (Lucky number: 07) -->
-  <div id="about-win" class="window app-window">
+  <!-- 3. Pop-Up App Windows -->
+
+  <!-- Wonder-link (Seclink style private portal / clues hub) -->
+  <div id="wonderlink-win" class="window app-window">
     <div class="title-bar">
-      <span>about_me.exe</span>
-      <button class="close-btn" onclick="closeApp('about-win')">X</button>
+      <span>Wonder-link // Private Network</span>
+      <button class="close-btn" onclick="closeApp('wonderlink-win')">X</button>
     </div>
     <div class="window-body" style="text-align: left;">
-      <p>Name: [your nickname]</p>
-      <p>Passion: I have always had a passion for kpop, and I think singing and dancing is both a sport and part of the arts.</p>
-      <p>Favorite groups: ILLIT, LE SSERAFIM, IVE, KATSEYE</p>
-      <p>Favorite food: [your favorite food]</p>
-      <p>Lucky number: 07</p>
+      <div class="retro-card">
+        <b>Connection:</b> Secure Node #07<br>
+        <b>User:</b> wonhee_editz🪽
+      </div>
+      <p>System Notice:</p>
+      <p>Welcome to Wonder-link. Some files on this desktop are encrypted. Check every app carefully if you want to unlock Entry 02 in my Diary.</p>
+      <p style="color: #8a4b66;">Lucky number logged: 07</p>
     </div>
   </div>
 
-  <!-- Locked Diary Entry 02 -->
+  <!-- Wonderland (Palster style social page) -->
+  <div id="wonderland-win" class="window app-window">
+    <div class="title-bar">
+      <span>Wonderland.net</span>
+      <button class="close-btn" onclick="closeApp('wonderland-win')">X</button>
+    </div>
+    <div class="window-body" style="text-align: left;">
+      <div class="retro-card">
+        <b>@magnetic_xd</b> (Online)<br>
+        <b>Bio:</b> will
+      </div>
+      <p><b>Recent Posts:</b></p>
+      <p>&gt; listening to Do the dance by ILLIT on repeat today! also thinking  👀👀👀</p>
+      <p>&gt; drew a oc today dont really like it ngl. 😖😖😖</p>
+      <p>&gt; hanging out w/ my bff 4evaaaa today!(ily girly!)</p>
+      <p>&gt; anyone have song recs i want to listen to more j-pop!✨</p>
+    </div>
+  </div>
+
+  <!-- I-T-M (In The Moment - MySpace style profile) -->
+  <div id="itm-win" class="window app-window">
+    <div class="title-bar">
+      <span>I-T-M // In The Moment</span>
+      <button class="close-btn" onclick="closeApp('itm-win')">X</button>
+    </div>
+    <div class="window-body" style="text-align: left;">
+      <div class="retro-card">
+        <b>Name:</b> Emiiiiii_woni<br>
+        <b>Current Mood:</b> Annoyed🙄<br>
+        <b>Fave Food:</b> pasta ig<br>
+        <b>Hobbies:</b> singing, dancing, digital art, cuz im cool👀👀👀
+      </div>
+      <p><b>Top 4 Groups:</b></p>
+      <p>1. ILLIT<br>2. LE SSERAFIM<br>3. IVE<br>4. KATSEYE</p>
+    </div>
+  </div>
+
+  <!-- Messenger -->
+  <div id="msg-win" class="window app-window">
+    <div class="title-bar">
+      <span>Messenger - Chat</span>
+      <button class="close-btn" onclick="closeApp('msg-win')">X</button>
+    </div>
+    <div class="window-body">
+      <div class="chat-box">
+        <p><b>bel-bel✨:</b> did u lock ur diary again 🙄🙄🙄</p>
+        <p><b>me/wonhee-fan🪽:</b> yeah nobody is guessing the code</p>
+        <p><b>bel-bel✨:</b> ughhhhh kk wanna hang out later and study for the test this week</p>
+        <p><b>me/wonhee-fan🪽:</b> which testttttt?</p>
+        <p><b>bel-bel✨:</b> the math one girly wheres ur brain🙄🙄🙄</p>
+        <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (the number of members in my fav kpop group)-(my 4th fav kpop group)-(my lucky number)</p>
+      </div>
+      <p style="font-size: 17px; color: #8a4b66;">Status: bel-bel✨ is offline</p>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div id="gallery-win" class="window app-window">
+    <div class="title-bar">
+      <span>Gallery &amp; Photos</span>
+      <button class="close-btn" onclick="closeApp('gallery-win')">X</button>
+    </div>
+    <div class="window-body">
+      <p>Saved Artworks:</p>
+      <div class="retro-card" style="text-align: center;">
+        <p><b>sketch_01.png</b></p>
+        <p style="font-size: 18px;">[Add a description of your art or upload a photo to GitHub and put &lt;img src="filename.jpg" style="width:100%"&gt; here]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Playlist (Clue #2: Track 3 artist = IVE) -->
+  <div id="playlist-win" class="window app-window">
+    <div class="title-bar">
+      <span>Playlist.wav</span>
+      <button class="close-btn" onclick="closeApp('playlist-win')">X</button>
+    </div>
+    <div class="window-body" style="text-align: left;">
+      <p>1. ILLIT - do the dance</p>
+      <p>2. LE SSERAFIM - smart</p>
+      <p>3. IVE - looks can kill</p>
+      <p>4. KATSEYE - gameboy</p>
+      <p style="font-size: 18px; color: #8a4b66;">note: track 3 is on repeat right now</p>
+    </div>
+  </div>
+
+  <!-- Diary (Locked Entry 02) -->
   <div id="diary-win" class="window app-window">
     <div class="title-bar">
-      <span>diary.txt</span>
+      <span>Diary</span>
       <button class="close-btn" onclick="closeApp('diary-win')">X</button>
     </div>
     <div class="window-body" style="text-align: left;">
       <p>Entry 01:</p>
-      <p>If you are reading this, you got past my first password (but there is more). Click around the desktop to find the clues for Entry 02.</p>
+      <p>If you are reading this, you got past my first password. Check the other apps to find the clues for Entry 02.</p>
 
       <hr style="border: 1px solid #8a4b66;">
 
       <div id="diary-locked" style="text-align: center;">
         <p><b>Entry 02 [LOCKED]</b></p>
-        <p style="font-size: 18px;">Clue: [day in trash]-[track 3 artist]-[lucky number in about_me]</p>
+        <p style="font-size: 18px;">Clue: [my fav kpop group amount of members]-[track 3 artist]-[lucky number in wonder-link]</p>
         <input type="password" id="diary-pw" placeholder="xx-xxx-xx">
         <br><br>
         <button class="btn" onclick="unlockDiary()">Open Entry 02</button>
@@ -243,41 +362,39 @@
 
       <div id="diary-unlocked" style="display: none;">
         <p><b>Entry 02 [UNLOCKED]:</b></p>
-        <p>[Write your biggest secret or favorite story about yourself here!]</p>
+        <p>hi diary!,
+        i was really tired recently and i feel duzzy i shoud go to the docter...
+        update: i went and i have to much stress he said>:</p>
       </div>
     </div>
   </div>
 
-  <!-- Clue #2 is hidden here (Track 3 artist = IVE) -->
-  <div id="music-win" class="window app-window">
-    <div class="title-bar">
-      <span>playlist</span>
-      <button class="close-btn" onclick="closeApp('music-win')">X</button>
-    </div>
-    <div class="window-body" style="text-align: left;">
-      <p>1. ILLIT - Magnetic</p>
-      <p>2. LE SSERAFIM - Smart</p>
-      <p>3. IVE - HEYA</p>
-      <p>4. KATSEYE - Touch</p>
-      <p style="font-size: 18px; color: #8a4b66;">note: track 3 is on repeat right now</p>
-    </div>
-  </div>
-
-  <!-- Clue #1 is hidden here (Day = 19) + glitch note -->
+  <!-- Trash (Clue #1: Day = 19 + glitch note) -->
   <div id="trash-win" class="window app-window">
     <div class="title-bar">
-      <span>trash</span>
+      <span>Trash</span>
       <button class="close-btn" onclick="closeApp('trash-win')">X</button>
     </div>
     <div class="window-body">
       <p>i made my first digital drawing today! ahhh its so ugly not going to lie. - september 19 2024</p>
-      <p style="color: #a61c4c; font-size: 18px;">[ERROR: IMG_2551.jpeg corrupted]</p>
+      <p style="color: #a61c4c; font-size: 18px;">[ERROR: IMG_2551.jpeg corrupted]</p>   
+      <p> notes for math:
+        Percentages work both ways. X% of Y is the exact same thing as Y% of X. Stuck on 8% of 50? Just flip it to 50% of 8, which is 4. Same thing with 16% of 25—flip it to 25% of 16 and you get 4 immediately.
+To divide by 5 without actually dividing, just double the number and move the decimal point one spot to the left. For 235 ÷ 5, double 235 to get 470, move the decimal, and the answer is 47. Multiplying by 5 is just the reverse: cut the number in half and add a zero (or move the decimal right).
+For an easy square root estimate, find the closest square you already know. Say you need the square root of 52. You know 7² is 49. Take the leftover 3 and put it over double your base number (2 × 7 = 14). So it is roughly 7 + 3/14, which is about 7.21. The real answer is 7.211.
+You can check if a massive number divides cleanly in seconds. For 3 or 9, add all the digits together; if the sum divides by 3 or 9, the whole number does. For 4, only look at the last two digits—if they divide by 4, the entire number does because 100 is always divisible by 4. For 6, just check if it is even and passes the 3 rule.
+That old algebra formula (a - b)(a + b) = a² - b² is actually a mental math shortcut. Whenever two numbers have an easy middle number, use it. For 19 × 21, think of it as (20 - 1)(20 + 1), which is 20² - 1², or 400 - 1 = 399. Same for 27 × 33: 30² - 3² = 900 - 9 = 891.
+Keep a quick sanity check in mind for decimals. Multiplying by a number smaller than 1 makes things smaller (10 × 0.5 = 5). Dividing by a number smaller than 1 makes things bigger (10 ÷ 0.5 = 20, because twenty halves fit inside 10). Also remember that multiplication and division are tied in priority, and addition and subtraction are tied—you just solve them left to right.
+Never calculate awkward percentages directly. Always grab 10% first by moving the decimal point left one spot, then build from there. 5% is just half of that 10%. 15% is your 10% plus half of it. 30% is just your 10% tripled.
+Squaring any number that ends in 5 takes two seconds. Take the number before the 5, multiply it by the next whole number up, and tack 25 onto the end. For 75², do 7 × 8 = 56, stick 25 on the back, and you have 5,625.
+Multiplying any two-digit number by 11 is just splitting and adding. Pull the two digits apart and put their sum in the middle. For 43 × 11, 4 + 3 = 7, so put 7 in the middle to get 473. If the middle numbers add up to 10 or more, just carry the 1 to the first digit.</p>
+      
     </div>
   </div>
 
   <!-- 4. Bottom Taskbar -->
   <div class="taskbar">
-    <button class="btn" onclick="openApp('about-win')">Start</button>
+    <button class="btn" onclick="openApp('itm-win')">Start</button>
     <span id="clock">12:00 PM</span>
   </div>
 
@@ -298,7 +415,7 @@
         document.getElementById("diary-locked").style.display = "none";
         document.getElementById("diary-unlocked").style.display = "block";
       } else {
-        document.getElementById("diary-error").innerText = "Wrong code. Check all files.";
+        document.getElementById("diary-error").innerText = "Wrong code. Check all apps.";
       }
     }
 
