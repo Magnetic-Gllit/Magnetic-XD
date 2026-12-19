@@ -323,7 +323,7 @@
     <div class="window-body">
       <div id="chat-log" class="chat-box" style="max-height: 200px; overflow-y: auto;">
         <p><b>bel-bel✨:</b> did u lock ur diary again 🙄🙄🙄</p>
-        <p><b>me/wonhee-fan🪽:</b> yeah nobody is guessing the code</p>
+        <p><b>me/wonhee-fan🪽:</b> yeah👀👀👀</p>
         <p><b>bel-bel✨:</b> ughhhhh kk wanna hang out later and study for the test this week</p>
         <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (number of members in my fav kpop group)-(track 3 artist on my playlist)-(my lucky number)</p>
       </div>
@@ -333,32 +333,7 @@
       </div>
     </div>
   </div>
-    // List of surprised reactions & random questions from bel-bel!
-    const belQuestions = [
-      "WAIT WHO IS THIS?! ur not emi!! why are u on her pc?? 👀",
-      "HOLD ON—how did u get past the login screen?! do u even know ILLIT??",
-      "excuse me??? did emi give u her password or are u snooping rn 🙄",
-      "WAIT WHAT. if u really know emi, what's her favorite food??",
-      "omg why is someone else typing on her account?! are u from school??",
-      "bro wait... did u already look at her ugly oc drawing in trash 😭😭"
-    ];
 
-    function sendReply(question) {
-      let chatLog = document.getElementById("chat-log");
-      
-      // Shows what the visitor clicked
-      chatLog.innerHTML += "<p><b>visitor:</b> " + question + "</p>";
-
-      // Picks a random surprised question from the list above
-      let randomIndex = Math.floor(Math.random() * belQuestions.length);
-      let randomReply = belQuestions[randomIndex];
-
-      // Makes bel-bel reply after a tiny half-second pause (feels like real typing!)
-      setTimeout(() => {
-        chatLog.innerHTML += "<p><b>bel-bel✨:</b> " + randomReply + "</p>";
-        chatLog.scrollTop = chatLog.scrollHeight;
-      }, 500);
-    }
       <div id="chat-choices">
         <button class="btn" onclick="sendReply('hey uhh i found this pc')">Say: "hey uhh i found this pc"</button>
         <button class="btn" onclick="sendReply('where is the diary password?')">Ask: "where is the diary pw?"</button>
