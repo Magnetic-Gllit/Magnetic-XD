@@ -1,13 +1,138 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>My Desktop</title>
+  <title>Magnetic-XD // Top Secret</title>
+  <!-- Loads a retro pixel font from Google Fonts -->
   <link href="https://googleapis.com" rel="stylesheet">
-</head>
-<body style="background-color: teal; color: white; font-family: 'VT323', monospace; font-size: 24px;">
+  
+  <style>
+    /* Sets up the background and pixel font for the whole website */
+    body {
+      background-color: #ffd6e7; /* Soft pastel pink */
+      background-image: radial-gradient(#ffffff 2px, transparent 2px);
+      background-size: 30px 30px; /* Cute polka-dot grid */
+      color: #4a2545;
+      font-family: 'VT323', monospace;
+      font-size: 24px;
+      text-align: center;
+      padding-top: 60px;
+    }
 
-  <h1>Welcome to my PC</h1>
-  <button onclick="alert('Secret #1: I made this game!')">My Diary</button>
+    /* Styles the fake computer windows */
+    .window-box {
+      background-color: #fff5f9;
+      border: 4px solid #ff85b3;
+      box-shadow: 8px 8px 0px #ff85b3; /* Retro 3D pop-out shadow */
+      width: 340px;
+      margin: auto;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    /* The top bar of each fake computer window */
+    .title-bar {
+      background-color: #ff85b3;
+      color: white;
+      padding: 5px 12px;
+      font-weight: bold;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Space inside the window */
+    .window-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Styles the password typing box and buttons */
+    input, button {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      padding: 6px 12px;
+      margin-top: 10px;
+      border: 3px solid #ff85b3;
+      background-color: white;
+      color: #4a2545;
+    }
+
+    button {
+      background-color: #ff85b3;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #ff5c97;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: THE LOCK SCREEN -->
+  <div id="lock-screen" class="window-box">
+    <div class="title-bar">
+      <span>🔒 SYSTEM_LOCKED.EXE</span>
+      <span>[X]</span>
+    </div>
+    <div class="window-content">
+      <h2>ENTER PASSWORD</h2>
+      <p><b>Clue:</b> The 5-letter K-pop group that sings "Magnetic" ✨</p>
+      
+      <input type="password" id="pw-input" placeholder="Type password...">
+      <br>
+      <button onclick="checkPassword()">UNLOCK</button>
+      
+      <p id="error-msg" style="color: #e6005c; font-weight: bold;"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: YOUR UNLOCKED "ABOUT ME" WEBSITE (Hidden at first!) -->
+  <div id="secret-page" style="display: none;">
+    
+    <!-- Window 1: Welcome & Fact #1 -->
+    <div class="window-box">
+      <div class="title-bar">
+        <span>✨ ABOUT_ME.TXT</span>
+        <span>[X]</span>
+      </div>
+      <div class="window-content">
+        <h2>ACCESS GRANTED!</h2>
+        <p>You guessed it—my favorite K-pop group is <b>ILLIT</b>!</p>
+        <p>Welcome to my personal desktop site.</p>
+      </div>
+    </div>
+
+    <!-- Window 2: More Facts About You (Edit these!) -->
+    <div class="window-box">
+      <div class="title-bar">
+        <span>📁 SECRET_FACTS.LOG</span>
+        <span>[X]</span>
+      </div>
+      <div class="window-content" style="text-align: left;">
+        <p><b>★ Fact #2:</b> [Write your favorite food or drink here]</p>
+        <p><b>★ Fact #3:</b> [Write a hobby or favorite game here]</p>
+        <p><b>★ Fact #4:</b> [Write a fun fact about yourself here]</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT: MAKES THE PASSWORD BUTTON WORK -->
+  <script>
+    function checkPassword() {
+      // Gets what the user typed and converts it to lowercase
+      let typed = document.getElementById("pw-input").value.toLowerCase();
+      
+      // Checks if it matches "illit"
+      if (typed === "illit") {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("secret-page").style.display = "block";
+      } else {
+        document.getElementById("error-msg").innerText = " WRONG!HAHA, Try again.";
+      }
+    }
+  </script>
 
 </body>
 </html>
