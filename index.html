@@ -11,21 +11,108 @@
       height: 100vh;
       overflow: hidden;
       background-color: #f4c2d7;
+      background-image: radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 24px 24px;
       font-family: 'VT323', monospace;
       font-size: 21px;
       color: #2b192e;
       user-select: none;
     }
 
-    /* Login screen */
+    /* 0. BIOS Boot Screen */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      background-color: #0d0d12;
+      color: #d8d8d8;
+      padding: 24px;
+      font-size: 20px;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 1. Real PC Login Screen */
     #login-screen {
       position: fixed;
       inset: 0;
-      background-color: #e8a8c3;
+      background-color: #d98cb0;
       display: flex;
-      justify-content: center;
-      align-items: center;
+      flex-direction: column;
+      justify-content: space-between;
       z-index: 999;
+    }
+
+    .login-top-bar {
+      height: 60px;
+      background-color: #8a4b66;
+      border-bottom: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: white;
+    }
+
+    .login-bottom-bar {
+      height: 54px;
+      background-color: #8a4b66;
+      border-top: 3px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: white;
+    }
+
+    .login-split {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 20px;
+      flex-wrap: wrap;
+    }
+
+    .login-left {
+      text-align: right;
+      color: #2b192e;
+      max-width: 260px;
+    }
+
+    .login-divider {
+      width: 2px;
+      height: 200px;
+      background: linear-gradient(180deg, transparent, #ffffff, transparent);
+    }
+
+    .user-tile {
+      background-color: #fff8fb;
+      border-top: 3px solid #ffffff;
+      border-left: 3px solid #ffffff;
+      border-right: 3px solid #8a4b66;
+      border-bottom: 3px solid #8a4b66;
+      padding: 14px;
+      width: 340px;
+      max-width: 90vw;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .user-avatar {
+      width: 64px;
+      height: 64px;
+      background-color: #ffeaf2;
+      border: 3px solid #b85d84;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      color: #b85d84;
+      flex-shrink: 0;
     }
 
     /* Classic retro window style */
@@ -139,6 +226,8 @@
       padding: 10px;
       text-align: left;
       margin-bottom: 10px;
+      max-height: 200px;
+      overflow-y: auto;
     }
 
     .art-img {
@@ -182,36 +271,59 @@
   </style>
 </head>
 <body>
-  <!-- Mission Popup (Opens automatically when you log in!) -->
-  <div id="quest-win" class="window app-window">
-    <div class="title-bar">
-      <span>mission_brief.exe</span>
-      <button class="close-btn" onclick="closeApp('quest-win')">X</button>
+
+  <!-- 0. BIOS Boot Screen -->
+  <div id="boot-screen">
+    <div>
+      <p>MAGNETIC-XD BIOS v2.04 (C) 2004</p>
+      <p>CPU: K-POP CORE 500MHz</p>
+      <p>Memory Test: 65536K OK</p>
+      <p>Detecting Primary Drive... Magnetic-XD_HDD</p>
+      <p style="color: #ff9ec7;">Starting Windows...</p>
     </div>
-    <div class="window-body" style="text-align: left;">
-      <p><b>WELCOME TO MAGNETIC-XD OS</b></p>
-      <p>Your goal: Explore all 8 apps on this computer to learn about the creator and crack the password to <b>Entry 02</b> in the Diary.</p>
-      <p style="color: #8a4b66;">Tip: Check Messenger, Playlist, and Wonder-link first.</p>
-      <div style="text-align: center;">
-        <button class="btn" onclick="closeApp('quest-win')">Start Investigating</button>
-      </div>
+    <div>
+      <button class="btn" style="background: #222; color: #fff; border-color: #666;" onclick="skipBoot()">Skip Boot &gt;&gt;</button>
     </div>
   </div>
 
-  <!-- 1. Main Login Screen -->
+  <!-- 1.PC Login Screen -->
   <div id="login-screen">
-    <div class="window">
-      <div class="title-bar">
-        <span>system_login.exe</span>
+    <div class="login-top-bar">
+      <span style="font-size: 25px;"><b>Magnetic-XD</b> OS</span>
+      <span>Personal Edition</span>
+    </div>
+
+    <div class="login-split">
+      <div class="login-left">
+        <div style="font-size: 36px; font-weight: bold; color: #ffffff; text-shadow: 2px 2px #8a4b66;">welcome</div>
+        <p style="margin-top: 6px;">To begin, enter the password for <b>Emiiiiii_woni</b></p>
       </div>
-      <div class="window-body">
-        <p>This computer is locked.</p>
-        <p>Hint: 5-letter kpop group that sings Magnetic</p>
-        <input type="password" id="pw-input" placeholder="password">
-        <br><br>
-        <button class="btn" onclick="unlockOS()">Enter</button>
-        <p id="error-msg" style="color: #a61c4c; margin-bottom: 0;"></p>
+
+      <div class="login-divider"></div>
+
+      <div>
+        <div class="user-tile">
+          <div class="user-avatar">USER</div>
+          <div style="flex: 1;">
+            <div style="font-size: 24px;"><b>Emiiiiii_woni</b></div>
+            <div style="font-size: 17px; color: #8a4b66; margin-bottom: 8px;">Type your password</div>
+            <div style="display: flex; gap: 6px;">
+              <input type="password" id="pw-input" placeholder="Password" style="width: 155px;">
+              <button class="btn" onclick="unlockOS()">&rarr;</button>
+              <button class="btn" onclick="showLoginHint()">?</button>
+            </div>
+            <p id="login-hint-text" style="display: none; color: #8a4b66; font-size: 17px; margin: 8px 0 0 0;">
+              Hint: 5-letter kpop group that sings Magnetic
+            </p>
+            <p id="error-msg" style="color: #a61c4c; font-size: 18px; margin: 6px 0 0 0;"></p>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="login-bottom-bar">
+      <button class="btn" onclick="restartPC()">Restart Computer</button>
+      <span style="font-size: 17px;">After you log on, you can explore all desktop files.</span>
     </div>
   </div>
 
@@ -260,6 +372,22 @@
 
   <!-- 3. Pop-Up App Windows -->
 
+  <!-- Mission Popup (Opens automatically when you log in!) -->
+  <div id="quest-win" class="window app-window">
+    <div class="title-bar">
+      <span>mission_brief.exe</span>
+      <button class="close-btn" onclick="closeApp('quest-win')">X</button>
+    </div>
+    <div class="window-body" style="text-align: left;">
+      <p><b>WELCOME TO MAGNETIC-XD OS</b></p>
+      <p>Your goal: Explore all 8 apps on this computer to learn about the creator and crack the password to <b>Entry 02</b> in the Diary.</p>
+      <p style="color: #8a4b66;">Tip: Check Messenger, Playlist, and Wonder-link first.</p>
+      <div style="text-align: center;">
+        <button class="btn" onclick="closeApp('quest-win')">Start Investigating</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Wonder-link -->
   <div id="wonderlink-win" class="window app-window">
     <div class="title-bar">
@@ -286,7 +414,7 @@
     <div class="window-body" style="text-align: left;">
       <div class="retro-card">
         <b>@magnetic_xd</b> (Online)<br>
-        <b>Bio:</b> i think singing and dancing is both a sport and part of the arts
+        <b>Bio:</b> will
       </div>
       <p><b>Recent Posts:</b></p>
       <p>&gt; listening to Do the dance by ILLIT on repeat today! also thinking 👀👀👀</p>
@@ -315,29 +443,24 @@
   </div>
 
   <!-- Messenger -->
-    <div id="msg-win" class="window app-window">
+  <div id="msg-win" class="window app-window">
     <div class="title-bar">
       <span>Messenger - Chat</span>
       <button class="close-btn" onclick="closeApp('msg-win')">X</button>
     </div>
     <div class="window-body">
-      <div id="chat-log" class="chat-box" style="max-height: 200px; overflow-y: auto;">
+      <div id="chat-log" class="chat-box">
         <p><b>bel-bel✨:</b> did u lock ur diary again 🙄🙄🙄</p>
         <p><b>me/wonhee-fan🪽:</b> yeah👀👀👀</p>
         <p><b>bel-bel✨:</b> ughhhhh kk wanna hang out later and study for the test this week</p>
         <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (number of members in my fav kpop group)-(track 3 artist on my playlist)-(my lucky number)</p>
       </div>
-      <div id="chat-choices">
-        <button class="btn" onclick="sendReply('wait who is ur fav group again?')">Ask: fav group?</button>
-        <button class="btn" onclick="sendReply('where did u hide ur lucky number?')">Ask: lucky number?</button>
-      </div>
-    </div>
-  </div>
-
-      <div id="chat-choices">
+      <div id="chat-choices" style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
         <button class="btn" onclick="sendReply('hey uhh i found this pc')">Say: "hey uhh i found this pc"</button>
         <button class="btn" onclick="sendReply('where is the diary password?')">Ask: "where is the diary pw?"</button>
       </div>
+    </div>
+  </div>
 
   <!-- Gallery (Your Artwork!) -->
   <div id="gallery-win" class="window app-window">
@@ -393,7 +516,10 @@
 
       <div id="diary-unlocked" style="display: none;">
         <p><b>Entry 02 [UNLOCKED]:</b></p>
-        <p>hi diary!,<br>i was really tired recently and i feel dizzy i should go to the doctor...<br>update: i went and i have too much stress he said &gt;:</p>
+        <p>hi diary!,<br>i was really tired recently and i feel duzzy i shoud go to the docter...<br>update: i went and i have to much stress he said &gt;:</p>
+        <div style="text-align: center; margin-top: 12px;">
+          <button class="btn" onclick="openApp('ending-win')">Complete Game</button>
+        </div>
       </div>
     </div>
   </div>
@@ -421,10 +547,30 @@
     </div>
   </div>
 
+  <!-- Final Game Complete Window -->
+  <div id="ending-win" class="window app-window">
+    <div class="title-bar">
+      <span>ENDING_REACHED.EXE</span>
+      <button class="close-btn" onclick="closeApp('ending-win')">X</button>
+    </div>
+    <div class="window-body">
+      <p><b>★ YOU BEAT MAGNETIC-XD OS ★</b></p>
+      <p>Thanks for playing my personal mystery game!</p>
+      <div class="retro-card">
+        <b>What you discovered about me:</b><br>
+        - Fav K-pop group: ILLIT (5 members)<br>
+        - Hobbies: singing, dancing, digital art<br>
+        - Secret: I need to take a break from stress &gt;:
+      </div>
+      <button class="btn" onclick="lockOS()">Play Again</button>
+    </div>
+  </div>
+
   <!-- Pop-Up Start Menu -->
   <div id="start-menu" class="window" style="display: none; position: fixed; bottom: 42px; left: 8px; width: 190px; z-index: 60;">
     <div class="title-bar"><span>Magnetic-XD OS</span></div>
     <div style="display: flex; flex-direction: column; padding: 6px; gap: 6px;">
+      <button class="btn" onclick="openApp('quest-win'); toggleStart()">Mission Brief</button>
       <button class="btn" onclick="openApp('itm-win'); toggleStart()">I-T-M Profile</button>
       <button class="btn" onclick="openApp('diary-win'); toggleStart()">Diary</button>
       <button class="btn" onclick="lockOS()">Lock Computer</button>
@@ -439,12 +585,41 @@
 
   <!-- 5. JavaScript -->
   <script>
+    const belQuestions = [
+      "WAIT WHO IS THIS?! ur not emi!! why are u on her pc?? 👀",
+      "HOLD ON—how did u get past the login screen?! do u even know ILLIT??",
+      "excuse me??? did emi give u her password or are u snooping rn 🙄",
+      "WAIT WHAT. if u really know emi, what's her favorite food??",
+      "omg why is someone else typing on her account?! are u from school??",
+      "bro wait... did u already look at her oc drawing in gallery 😭😭"
+    ];
+
+    setTimeout(() => {
+      document.getElementById("boot-screen").style.display = "none";
+    }, 2200);
+
+    function skipBoot() {
+      document.getElementById("boot-screen").style.display = "none";
+    }
+
+    function restartPC() {
+      document.getElementById("boot-screen").style.display = "flex";
+      setTimeout(() => {
+        document.getElementById("boot-screen").style.display = "none";
+      }, 2200);
+    }
+
+    function showLoginHint() {
+      document.getElementById("login-hint-text").style.display = "block";
+    }
+
     function unlockOS() {
       let pw = document.getElementById("pw-input").value.toLowerCase();
       if (pw === "illit") {
         document.getElementById("login-screen").style.display = "none";
+        openApp("quest-win");
       } else {
-        document.getElementById("error-msg").innerText = "Wrong password.";
+        document.getElementById("error-msg").innerText = "Wrong password. Tap ? for a hint.";
       }
     }
 
@@ -456,6 +631,19 @@
       } else {
         document.getElementById("diary-error").innerText = "Wrong code. Check all apps.";
       }
+    }
+
+    function sendReply(question) {
+      let chatLog = document.getElementById("chat-log");
+      chatLog.innerHTML += "<p><b>visitor:</b> " + question + "</p>";
+
+      let randomIndex = Math.floor(Math.random() * belQuestions.length);
+      let randomReply = belQuestions[randomIndex];
+
+      setTimeout(() => {
+        chatLog.innerHTML += "<p><b>bel-bel✨:</b> " + randomReply + "</p>";
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }, 500);
     }
 
     function openApp(winId) {
@@ -475,7 +663,9 @@
 
     function lockOS() {
       document.getElementById("start-menu").style.display = "none";
+      closeApp("ending-win");
       document.getElementById("pw-input").value = "";
+      document.getElementById("error-msg").innerText = "";
       document.getElementById("login-screen").style.display = "flex";
     }
 
@@ -484,25 +674,6 @@
       document.getElementById("clock").innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     }, 1000);
   </script>
-    <!-- Final Game Complete Window -->
-  <div id="ending-win" class="window app-window">
-    <div class="title-bar">
-      <span>ENDING_REACHED.EXE</span>
-      <button class="close-btn" onclick="closeApp('ending-win')">X</button>
-    </div>
-    <div class="window-body">
-      <p><b>★ YOU BEAT MAGNETIC-XD OS ★</b></p>
-      <p>Thanks for playing my personal mystery game!</p>
-      <div class="retro-card">
-        <b>What you discovered about me:</b><br>
-        - Fav K-pop group: ILLIT (5 members)<br>
-        - Hobbies: singing, dancing, digital art<br>
-        - Secret: I need to take a break from stress &gt;:
-      </div>
-      <button class="btn" onclick="lockOS()">Play Again</button>
-    </div>
-  </div>
-
 
 </body>
 </html>
