@@ -182,6 +182,21 @@
   </style>
 </head>
 <body>
+  <!-- Mission Popup (Opens automatically when you log in!) -->
+  <div id="quest-win" class="window app-window">
+    <div class="title-bar">
+      <span>mission_brief.exe</span>
+      <button class="close-btn" onclick="closeApp('quest-win')">X</button>
+    </div>
+    <div class="window-body" style="text-align: left;">
+      <p><b>WELCOME TO MAGNETIC-XD OS</b></p>
+      <p>Your goal: Explore all 8 apps on this computer to learn about the creator and crack the password to <b>Entry 02</b> in the Diary.</p>
+      <p style="color: #8a4b66;">Tip: Check Messenger, Playlist, and Wonder-link first.</p>
+      <div style="text-align: center;">
+        <button class="btn" onclick="closeApp('quest-win')">Start Investigating</button>
+      </div>
+    </div>
+  </div>
 
   <!-- 1. Main Login Screen -->
   <div id="login-screen">
@@ -300,21 +315,22 @@
   </div>
 
   <!-- Messenger -->
-  <div id="msg-win" class="window app-window">
+    <div id="msg-win" class="window app-window">
     <div class="title-bar">
       <span>Messenger - Chat</span>
       <button class="close-btn" onclick="closeApp('msg-win')">X</button>
     </div>
     <div class="window-body">
-      <div class="chat-box">
+      <div id="chat-log" class="chat-box" style="max-height: 200px; overflow-y: auto;">
         <p><b>bel-bel✨:</b> did u lock ur diary again 🙄🙄🙄</p>
         <p><b>me/wonhee-fan🪽:</b> yeah nobody is guessing the code</p>
         <p><b>bel-bel✨:</b> ughhhhh kk wanna hang out later and study for the test this week</p>
-        <p><b>me/wonhee-fan🪽:</b> which testttttt?</p>
-        <p><b>bel-bel✨:</b> the math one girly wheres ur brain🙄🙄🙄</p>
-        <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (the number of members in my fav kpop group)-(track 3 artist on my playlist)-(my lucky number)</p>
+        <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (number of members in my fav kpop group)-(track 3 artist on my playlist)-(my lucky number)</p>
       </div>
-      <p style="font-size: 17px; color: #8a4b66;">Status: bel-bel✨ is offline</p>
+      <div id="chat-choices">
+        <button class="btn" onclick="sendReply('wait who is ur fav group again?')">Ask: fav group?</button>
+        <button class="btn" onclick="sendReply('where did u hide ur lucky number?')">Ask: lucky number?</button>
+      </div>
     </div>
   </div>
 
@@ -463,6 +479,25 @@
       document.getElementById("clock").innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
     }, 1000);
   </script>
+    <!-- Final Game Complete Window -->
+  <div id="ending-win" class="window app-window">
+    <div class="title-bar">
+      <span>ENDING_REACHED.EXE</span>
+      <button class="close-btn" onclick="closeApp('ending-win')">X</button>
+    </div>
+    <div class="window-body">
+      <p><b>★ YOU BEAT MAGNETIC-XD OS ★</b></p>
+      <p>Thanks for playing my personal mystery game!</p>
+      <div class="retro-card">
+        <b>What you discovered about me:</b><br>
+        - Fav K-pop group: ILLIT (5 members)<br>
+        - Hobbies: singing, dancing, digital art<br>
+        - Secret: I need to take a break from stress &gt;:
+      </div>
+      <button class="btn" onclick="lockOS()">Play Again</button>
+    </div>
+  </div>
+
 
 </body>
 </html>
