@@ -20,13 +20,11 @@
       transition: background-color 0.4s;
     }
 
-    /* Creepy fog/night mode triggered in Chapter 2 */
     body.glitch-mode {
       background-color: #1a0d16;
       background-image: radial-gradient(#4a1936 1px, transparent 1px);
     }
 
-    /* 0. BIOS Boot Screen */
     #boot-screen {
       position: fixed;
       inset: 0;
@@ -40,7 +38,6 @@
       justify-content: space-between;
     }
 
-    /* 1. PC Login Screen */
     #login-screen {
       position: fixed;
       inset: 0;
@@ -51,10 +48,9 @@
       z-index: 999;
     }
 
-    .login-top-bar {
-      height: 60px;
+    .login-top-bar, .login-bottom-bar {
+      height: 56px;
       background-color: #8a4b66;
-      border-bottom: 3px solid #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -62,16 +58,8 @@
       color: white;
     }
 
-    .login-bottom-bar {
-      height: 54px;
-      background-color: #8a4b66;
-      border-top: 3px solid #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 22px;
-      color: white;
-    }
+    .login-top-bar { border-bottom: 3px solid #ffffff; }
+    .login-bottom-bar { border-top: 3px solid #ffffff; }
 
     .login-split {
       flex: 1;
@@ -122,14 +110,13 @@
       flex-shrink: 0;
     }
 
-    /* Classic retro window style */
     .window {
       background-color: #fff8fb;
       border-top: 3px solid #ffffff;
       border-left: 3px solid #ffffff;
       border-right: 3px solid #8a4b66;
       border-bottom: 3px solid #8a4b66;
-      width: 370px;
+      width: 380px;
       max-width: 92vw;
       max-height: 76vh;
       overflow-y: auto;
@@ -165,12 +152,11 @@
       text-align: center;
     }
 
-    /* Desktop Icon Grid */
     .desktop-icons {
-      padding: 16px;
+      padding: 14px;
       display: grid;
       grid-template-columns: repeat(2, 100px);
-      gap: 14px 12px;
+      gap: 12px;
       width: fit-content;
     }
 
@@ -180,9 +166,7 @@
       padding: 4px;
     }
 
-    .icon:hover {
-      background-color: rgba(255, 255, 255, 0.45);
-    }
+    .icon:hover { background-color: rgba(255, 255, 255, 0.45); }
 
     .pixel-box {
       width: 36px;
@@ -208,7 +192,6 @@
       display: inline-block;
     }
 
-    /* Pop-up windows */
     .app-window {
       display: none;
       position: fixed;
@@ -241,7 +224,7 @@
       padding: 10px;
       text-align: left;
       margin-bottom: 10px;
-      max-height: 195px;
+      max-height: 190px;
       overflow-y: auto;
     }
 
@@ -254,7 +237,6 @@
       margin-top: 6px;
     }
 
-    /* Taskbar */
     .taskbar {
       position: fixed;
       bottom: 0;
@@ -311,7 +293,7 @@
     <div class="login-split">
       <div class="login-left">
         <div style="font-size: 36px; font-weight: bold; color: #ffffff; text-shadow: 2px 2px #8a4b66;">welcome</div>
-        <p style="margin-top: 6px;">To begin, enter the password for <b> Amis pc </b></p>
+        <p style="margin-top: 6px;">To begin, enter the password for <b>Amis pc</b></p>
       </div>
 
       <div class="login-divider"></div>
@@ -320,7 +302,7 @@
         <div class="user-tile">
           <div class="user-avatar">USER</div>
           <div style="flex: 1;">
-            <div style="font-size: 24px;"><b>Emiiiiii_woni</b></div>
+            <div style="font-size: 24px;"><b>Ami-woniiiii🪽</b></div>
             <div style="font-size: 17px; color: #8a4b66; margin-bottom: 8px;">Last active: 03:14 AM</div>
             <div style="display: flex; gap: 6px;">
               <input type="password" id="pw-input" placeholder="Password" style="width: 155px;">
@@ -328,7 +310,7 @@
               <button class="btn" onclick="showLoginHint()">?</button>
             </div>
             <p id="login-hint-text" style="display: none; color: #8a4b66; font-size: 17px; margin: 8px 0 0 0;">
-              Hint: my favorite kpop group that has 5 memebers and  sings Magnetic!
+              Hint: my favorite kpop group that has 5 members and sings Magnetic!
             </p>
             <p id="error-msg" style="color: #a61c4c; font-size: 18px; margin: 6px 0 0 0;"></p>
           </div>
@@ -389,10 +371,22 @@
       <span class="icon-label">Trash</span>
     </div>
 
-    <!-- Hidden Chapter 2 Icon (Appears after unlocking Entry 02!) -->
+    <!-- Chapter 2 Icon -->
     <div id="vault-icon" class="icon" style="display: none;" onclick="openApp('vault-win')">
       <div class="pixel-box" style="background: #1c0b13; color: #ff85b3; border-color: #a61c4c;">ZIP</div>
       <span class="icon-label" style="background: #1c0b13; color: #ff85b3;">vault.zip</span>
+    </div>
+
+    <!-- Chapter 3 Icon -->
+    <div id="radar-icon" class="icon" style="display: none;" onclick="openApp('radar-win')">
+      <div class="pixel-box" style="background: #1c0b13; color: #ff85b3; border-color: #a61c4c;">MAP</div>
+      <span class="icon-label" style="background: #1c0b13; color: #ff85b3;">radar.exe</span>
+    </div>
+
+    <!-- Chapter 4 Icon -->
+    <div id="relay-icon" class="icon" style="display: none;" onclick="openApp('relay-win')">
+      <div class="pixel-box" style="background: #1c0b13; color: #ff85b3; border-color: #a61c4c;">SIG</div>
+      <span class="icon-label" style="background: #1c0b13; color: #ff85b3;">relay.log</span>
     </div>
   </div>
 
@@ -405,16 +399,16 @@
       <button class="close-btn" onclick="closeApp('quest-win')">X</button>
     </div>
     <div class="window-body" style="text-align: left;">
-      <p><b>BREAKING: MISSING KID ALERT</b></p>
-      <p> Ami M was reported missing after going out in heavy fog at 3:14 AM, leaving her computer running. Check <b>Local_News</b>, warn her friends in <b>Messenger</b>, and unlock her encrypted Diary to help find her!</p>
-      <p style="color: #8a4b66;">Tip: Her friends don't know she's missing yet—tell them!</p>
+      <p><b>BREAKING: MISSING KID ALERT (4 CHAPTERS)</b></p>
+      <p>Ami M was reported missing after going out in heavy fog at 3:14 AM, leaving her computer running. Check <b>Local_News</b>, warn her friends in <b>Messenger</b>, and work through all 4 locked files to trace her signal!</p>
+      <p id="chapter-status" style="color: #8a4b66;">Current Progress: Chapter 1 of 4 (Unlock Diary Entry 02)</p>
       <div style="text-align: center;">
         <button class="btn" onclick="closeApp('quest-win')">Start Investigation</button>
       </div>
     </div>
   </div>
 
-  <!-- Local News Missing Kid Alert Window -->
+  <!-- Local News Missing Kid Alert -->
   <div id="news-win" class="window app-window">
     <div class="title-bar" style="background-color: #a61c4c;">
       <span>BREAKING NEWS // LOCAL ALERT</span>
@@ -423,7 +417,7 @@
     <div class="window-body" style="text-align: left;">
       <div class="horror-card" id="news-alert-box">
         <b>MISSING KID REPORT — 03:30 AM</b><br>
-        Local kid <b> AMI M. </b> was reported missing after going out for a late-night walk. Dense fog has been reported across the neighborhood.
+        Local kid <b>AMI M.</b> was reported missing after going out for a late-night walk. Dense fog has been reported across the neighborhood.
       </div>
       <p><b>Last Known Signal:</b> Wonder-link Node #07</p>
       <p id="news-status-text"><b>Status:</b> Search team is waiting for a GPS rescue ping from her personal computer.</p>
@@ -438,9 +432,9 @@
     </div>
     <div class="window-body" style="text-align: left;">
       <div class="retro-card">
-        <b>Connection:</b> Secure Node #07<br>
-        <b>User:</b> wonhee fan(:  <br>
-        <b>Last Ping:</b> 03:14 AM (Battery Died)
+        <b>Connection:</b> Secure Node #07 (node07)<br>
+        <b>User:</b> wonhee fan(:<br>
+        <b>Last Ping:</b> 03:14 AM (0314)
       </div>
       <p>System Notice:</p>
       <p>Welcome to Wonder-link. Encrypted archives on this node require multi-part clues hidden across user chats and media logs.</p>
@@ -467,7 +461,7 @@
     </div>
   </div>
 
-  <!-- I-T-M (In The Moment) -->
+  <!-- I-T-M -->
   <div id="itm-win" class="window app-window">
     <div class="title-bar">
       <span>I-T-M // In The Moment</span>
@@ -475,7 +469,7 @@
     </div>
     <div class="window-body" style="text-align: left;">
       <div class="retro-card">
-        <b>Name:</b> Ami-woniiiii🪽 <br>
+        <b>Name:</b> Ami-woniiiii🪽<br>
         <b>Current Mood:</b> Stressed / Tired<br>
         <b>Fave Food:</b> pasta ig<br>
         <b>Hobbies:</b> singing, dancing, digital art, cuz im cool👀👀👀
@@ -485,59 +479,96 @@
     </div>
   </div>
 
-  <!-- Multi-Contact Messenger -->
-  <div id="msg-win" class="window app-window" style="width: 390px;">
+  <!-- Multi-Contact Messenger (6 Contacts) -->
+  <div id="msg-win" class="window app-window" style="width: 400px;">
     <div class="title-bar">
-      <span>Messenger - 3 Contacts</span>
+      <span>Messenger - Contacts</span>
       <button class="close-btn" onclick="closeApp('msg-win')">X</button>
     </div>
     <div class="window-body">
       <div style="display: flex; gap: 5px; margin-bottom: 10px; justify-content: center; flex-wrap: wrap;">
-        <button class="btn" onclick="switchContact('bel')"> Bella </button>
-        <button class="btn" onclick="switchContact('minji')"> vivian(from dance) </button>
+        <button class="btn" onclick="switchContact('bella')">Bella</button>
+        <button class="btn" onclick="switchContact('vivian')">vivian(from dance)</button>
+        <button class="btn" onclick="switchContact('gc')">kpop_gc</button>
         <button class="btn" id="unknown-tab" style="display: none; background: #1c0b13; color: #ff85b3;" onclick="switchContact('unknown')">unknown_user❓</button>
+        <button class="btn" id="mom-tab" style="display: none; background: #ffeaf2;" onclick="switchContact('mom')">Mom (NEW)</button>
+        <button class="btn" id="ranger-tab" style="display: none; background: #ffeaf2;" onclick="switchContact('ranger')">ranger_04 (NEW)</button>
       </div>
 
-      <!-- Contact 1: bel-bel -->
-      <div id="contact-bel">
-        <div id="chat-log-bel" class="chat-box">
-          <p><b>Bella :</b> did u lock ur diary again 🙄🙄🙄</p>
+      <!-- Contact 1: Bella -->
+      <div id="contact-bella">
+        <div id="chat-log-bella" class="chat-box">
+          <p><b>Bella:</b> did u lock ur diary again 🙄🙄🙄</p>
           <p><b>me/wonhee-fan🪽:</b> yeah👀👀👀</p>
-          <p><b>Bella :</b> ughhhhh kk wanna hang out later and study for the test this week</p>
+          <p><b>Bella:</b> ughhhhh kk wanna hang out later and study for the test this week</p>
           <p><b>me/wonhee-fan🪽:</b> ohhhhh nah i cant but my diary pw is (number of members in my fav kpop group)-(track 3 artist on my playlist)-(my lucky number)</p>
         </div>
-        <div id="bel-choices">
-          <button class="btn" onclick="startBelChat()">Say: "hey uhh i found this pc... emi is missing"</button>
+        <div id="bella-choices">
+          <button class="btn" onclick="startBellaChat()">Say: "hey uhh i found this pc... Ami is missing"</button>
         </div>
-        <div id="bel-free-box" style="display: none; gap: 6px;">
-          <input type="text" id="bel-input" placeholder="Message Bella..." style="flex: 1; width: 170px;">
-          <button class="btn" onclick="sendBelChat()">Send</button>
+        <div id="bella-free-box" style="display: none; gap: 6px;">
+          <input type="text" id="bella-input" placeholder="Message Bella..." style="flex: 1; width: 170px;">
+          <button class="btn" onclick="sendBellaChat()">Send</button>
         </div>
       </div>
 
-      <!-- Contact 2: minji_dance -->
-      <div id="contact-minji" style="display: none;">
-        <div id="chat-log-minji" class="chat-box">
-          <p><b>vivian(from dance) :</b> are we going to perform tmw? </p>
-          <p><b>me/wonhee-fan🪽:</b> yea i think so </p>
-          <p><b>vivian(from dance) :</b> btw did u hide ur secret vault folder on  desktop?</p>
+      <!-- Contact 2: vivian(from dance) -->
+      <div id="contact-vivian" style="display: none;">
+        <div id="chat-log-vivian" class="chat-box">
+          <p><b>vivian(from dance):</b> are we going to perform tmw?</p>
+          <p><b>me/wonhee-fan🪽:</b> yea i think so</p>
+          <p><b>vivian(from dance):</b> btw did u hide ur secret vault folder on desktop?</p>
           <p><b>me/wonhee-fan🪽:</b> yeah i hid it until someone unlocks entry 02 lol. the vault code is just the month i made my first digital drawing + the year</p>
         </div>
         <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn" onclick="replyMinji('who is this?')">Say: "emi is reported missing"</button>
-          <button class="btn" onclick="replyMinji('drawing')">Ask: "when was her drawing?"</button>
+          <button class="btn" onclick="replyVivian('missing')">Say: "Ami is reported missing"</button>
+          <button class="btn" onclick="replyVivian('drawing')">Ask: "when was her drawing?"</button>
         </div>
       </div>
 
-      <!-- Contact 3: unknown_user (Unlocks in Chapter 2!) -->
+      <!-- Contact 3: kpop_gc -->
+      <div id="contact-gc" style="display: none;">
+        <div id="chat-log-gc" class="chat-box">
+          <p><b>hana_ive:</b> ok looks can kill live stage was unreal</p>
+          <p><b>me/wonhee-fan🪽:</b> trueee track 3 stays on repeat</p>
+          <p><b>sora_illit:</b> wait ami u stopped typing at 3:10 AM hello??</p>
+        </div>
+        <div style="display: flex; gap: 6px; justify-content: center;">
+          <button class="btn" onclick="replyGC()">Say: "she went missing in the fog"</button>
+        </div>
+      </div>
+
+      <!-- Contact 4: unknown_user (Chapter 2) -->
       <div id="contact-unknown" style="display: none;">
         <div id="chat-log-unknown" class="chat-box" style="background: #1c0b13; color: #ff85b3;">
           <p><b>unknown_user❓:</b> The fog outside is thick... nobody knows which trail she took.</p>
           <p><b>unknown_user❓:</b> Only <b>vault.zip</b> has her last GPS log from 03:14 AM.</p>
-          <p><b>unknown_user❓:</b> Check minji_dance's chat and the Trash to unlock it (format: monthyear).</p>
+          <p><b>unknown_user❓:</b> Check vivian(from dance)'s chat and the Trash to unlock it (format: monthyear).</p>
         </div>
         <div style="display: flex; gap: 6px; justify-content: center;">
           <button class="btn" onclick="replyUnknown()">Ask: "how do we find her?!"</button>
+        </div>
+      </div>
+
+      <!-- Contact 5: Mom (Chapter 3) -->
+      <div id="contact-mom" style="display: none;">
+        <div id="chat-log-mom" class="chat-box">
+          <p><b>Mom:</b> Thank goodness someone is on Ami's computer! Searchers said her tracker app <b>radar.exe</b> just popped up on her desktop.</p>
+          <p><b>Mom:</b> It asks for her Wonder-link node name and the 4-digit time her ping dropped, separated by a dash!</p>
+        </div>
+        <div style="display: flex; gap: 6px; justify-content: center;">
+          <button class="btn" onclick="replyMom()">Ask: "where do I find the node?"</button>
+        </div>
+      </div>
+
+      <!-- Contact 6: ranger_04 (Chapter 3) -->
+      <div id="contact-ranger" style="display: none;">
+        <div id="chat-log-ranger" class="chat-box">
+          <p><b>ranger_04:</b> Patrol unit near North Creek Overlook. Visibility is low.</p>
+          <p><b>ranger_04:</b> Relay tower needs the 2-digit drawing day and the 3-digit math answer from her Trash notes.</p>
+        </div>
+        <div style="display: flex; gap: 6px; justify-content: center;">
+          <button class="btn" onclick="replyRanger()">Ask: "how do I do 43 x 11 fast?"</button>
         </div>
       </div>
     </div>
@@ -574,7 +605,7 @@
     </div>
   </div>
 
-  <!-- Diary (Locked Entry 02: 5-ive-07) -->
+  <!-- Chapter 1: Diary (5-ive-07) -->
   <div id="diary-win" class="window app-window">
     <div class="title-bar">
       <span>Diary</span>
@@ -599,14 +630,14 @@
         <p><b>Entry 02 [UNLOCKED]:</b></p>
         <p>hi diary!,<br>i was really tired recently and i feel dizzy i should go to the doctor...<br>update: i went and i have too much stress he said &gt;:<br>it's super foggy outside tonight, i'm going for a quick walk to clear my head...</p>
         <div class="horror-card" style="margin-top: 10px;">
-          <b>[SYSTEM ANOMALY DETECTED]</b><br>
-          <b>unknown_user❓</b> connected to Messenger, and encrypted archive <b>vault.zip</b> appeared on your desktop!
+          <b>[CHAPTER 2 UNLOCKED]</b><br>
+          <b>unknown_user❓</b> connected to Messenger, and <b>vault.zip</b> appeared on your desktop!
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Chapter 2 Hidden Vault (Password: september2024) -->
+  <!-- Chapter 2: Hidden Vault (september2024) -->
   <div id="vault-win" class="window app-window">
     <div class="title-bar" style="background-color: #4a1936;">
       <span>vault.zip // 03:14 AM GPS LOG</span>
@@ -615,7 +646,7 @@
     <div class="window-body">
       <div id="vault-locked">
         <p style="color: #a61c4c;"><b>ENCRYPTED GPS LOG FOUND</b></p>
-        <p style="font-size: 18px;">Clue: [month of first digital drawing][year] (check minji_dance's chat &amp; Trash)</p>
+        <p style="font-size: 18px;">Clue: [month of first digital drawing][year] (check vivian(from dance)'s chat &amp; Trash)</p>
         <input type="password" id="vault-pw" placeholder="monthyear">
         <br><br>
         <button class="btn" onclick="unlockVault()">Decrypt File</button>
@@ -627,7 +658,61 @@
           <b>Entry 03 // 03:14 AM:</b><br>
           The fog got way too thick and my phone battery just died. All the trail signs look the same in the dark and I completely lost my way back home...
         </div>
-        <p style="color: #2b192e;"><b>[WONDER-LINK NODE #07 GPS SIGNAL LOCKED ON]</b></p>
+        <div class="retro-card">
+          <b>[CHAPTER 3 UNLOCKED]</b><br>
+          <b>Mom</b> and <b>ranger_04</b> messaged you in Messenger, and trail scanner <b>radar.exe</b> appeared on your desktop!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 3: Trail Radar (node07-0314) -->
+  <div id="radar-win" class="window app-window">
+    <div class="title-bar" style="background-color: #4a1936;">
+      <span>radar.exe // Trail Scanner</span>
+      <button class="close-btn" onclick="closeApp('radar-win')">X</button>
+    </div>
+    <div class="window-body">
+      <div id="radar-locked">
+        <p style="color: #a61c4c;"><b>SIGNAL SCANNER LOCKED</b></p>
+        <p style="font-size: 18px;">Clue: [wonder-link node]-[4-digit last ping time]</p>
+        <input type="password" id="radar-pw" placeholder="xxxxxx-xxxx">
+        <br><br>
+        <button class="btn" onclick="unlockRadar()">Scan Trails</button>
+        <p id="radar-error" style="color: #a61c4c;"></p>
+      </div>
+
+      <div id="radar-unlocked" style="display: none; text-align: left;">
+        <div class="horror-card">
+          <b>SECTOR SCAN COMPLETE:</b><br>
+          Weak beacon detected near the North Creek Overlook. Emergency relay <b>relay.log</b> unlocked on desktop for final rescue ping.
+        </div>
+        <p><b>[CHAPTER 4 UNLOCKED]</b> Open <b>relay.log</b> to boost the beacon.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapter 4: Final Relay (19-473) -->
+  <div id="relay-win" class="window app-window">
+    <div class="title-bar" style="background-color: #4a1936;">
+      <span>relay.log // Emergency Beacon</span>
+      <button class="close-btn" onclick="closeApp('relay-win')">X</button>
+    </div>
+    <div class="window-body">
+      <div id="relay-locked">
+        <p style="color: #a61c4c;"><b>FINAL OVERRIDE CODE</b></p>
+        <p style="font-size: 18px;">Clue: [day of first drawing in Trash]-[answer to 43 x 11 from her math notes]</p>
+        <input type="password" id="relay-pw" placeholder="xx-xxx">
+        <br><br>
+        <button class="btn" onclick="unlockRelay()">Verify Beacon</button>
+        <p id="relay-error" style="color: #a61c4c;"></p>
+      </div>
+
+      <div id="relay-unlocked" style="display: none; text-align: left;">
+        <div class="retro-card">
+          <b>Entry 04 // FINAL TRANSMISSION:</b><br>
+          I can see the flashing rescue tower lights through the fog!! I'm walking right toward them—thank you for not giving up on finding me!
+        </div>
         <div style="text-align: center; margin-top: 10px;">
           <button class="btn" onclick="triggerTrueEnding()">Send Rescue Ping</button>
         </div>
@@ -658,22 +743,22 @@
     </div>
   </div>
 
-  <!-- Final Ending Window: Emi Found Safe! -->
+  <!-- Final Ending Window -->
   <div id="ending-win" class="window app-window" style="width: 390px;">
     <div class="title-bar">
-      <span>EMI_IS_BACK.EXE // TRUE ENDING</span>
+      <span>AMI_IS_BACK.EXE // TRUE ENDING</span>
       <button class="close-btn" onclick="closeApp('ending-win')">X</button>
     </div>
     <div class="window-body" style="text-align: left;">
       <div class="chat-box" style="max-height: 150px;">
-        <p><b>me/wonhee-fan🪽:</b> im home! are u awake? </p>
-        <p><b>Bella :</b> OMG AMI THE NEWS SAID U WERE A MISSING KID WHERE WERE U</p>
-        <p><b>me/wonhee-fan🪽:</b> i got totally lost in the fog when my phone died!! whoever pinged my Wonder-link location saved me!</p>
+        <p><b>me/wonhee-fan🪽:</b> im home! are u awake?</p>
+        <p><b>Bella:</b> OMG AMI THE NEWS SAID U WERE A MISSING KID WHERE WERE U</p>
+        <p><b>me/wonhee-fan🪽:</b> i got totally lost in the fog when my phone died!! whoever pinged my Wonder-link relay saved me!</p>
       </div>
 
       <div class="retro-card">
         <b>★ ENDING: MISSING KID FOUND SAFE ★</b><br>
-        Thanks for playing my mystery game! Everything you found on this PC is really about me:<br>
+        Thanks for playing my 4-chapter mystery game! Everything you found on this PC is really about me:<br>
         - Fav K-pop groups: ILLIT, LE SSERAFIM, IVE, KATSEYE<br>
         - Passions: Singing, dancing, and digital art<br>
         - Lesson learned: no matter who if someone is stressed then you should always help them!
@@ -704,7 +789,7 @@
 
   <!-- 5. JavaScript -->
   <script>
-    let belQuestions = [
+    let bellaQuestions = [
       "WAIT WHAT?! ur NOT Ami?! why do u have her laptop she was just reported as a missing kid on the news!! 😨",
       "HOLD ON—her mom just called me crying!! WHERE DID SHE GO??",
       "stop playing around!! if ur on her pc check her diary rn maybe she wrote where she walked!!",
@@ -741,67 +826,99 @@
       }
     }
 
-    // Chapter 1 -> Triggers Fog/Horror Mode & Chapter 2!
+    // Chapter 1 -> Chapter 2
     function unlockDiary() {
-      let pw = document.getElementById("diary-pw").value.toLowerCase();
+      let pw = document.getElementById("diary-pw").value.toLowerCase().trim();
       if (pw === "5-ive-07") {
         document.getElementById("diary-locked").style.display = "none";
         document.getElementById("diary-unlocked").style.display = "block";
         document.getElementById("unknown-tab").style.display = "inline-block";
         document.getElementById("vault-icon").style.display = "block";
+        document.getElementById("chapter-status").innerText = "Current Progress: Chapter 2 of 4 (Decrypt vault.zip)";
         document.body.classList.add("glitch-mode");
       } else {
         document.getElementById("diary-error").innerText = "Wrong code. Check all apps.";
       }
     }
 
-    // Chapter 2 -> Decrypts GPS Log!
+    // Chapter 2 -> Chapter 3
     function unlockVault() {
-      let pw = document.getElementById("vault-pw").value.toLowerCase();
+      let pw = document.getElementById("vault-pw").value.toLowerCase().trim();
       if (pw === "september2024") {
         document.getElementById("vault-locked").style.display = "none";
         document.getElementById("vault-unlocked").style.display = "block";
-        document.body.classList.remove("glitch-mode");
+        document.getElementById("mom-tab").style.display = "inline-block";
+        document.getElementById("ranger-tab").style.display = "inline-block";
+        document.getElementById("radar-icon").style.display = "block";
+        document.getElementById("chapter-status").innerText = "Current Progress: Chapter 3 of 4 (Scan trails in radar.exe)";
       } else {
-        document.getElementById("vault-error").innerText = "Access denied. Check minji_dance & Trash.";
+        document.getElementById("vault-error").innerText = "Access denied. Check vivian(from dance) & Trash.";
       }
     }
 
-    // Updates Local News & Opens True Ending!
+    // Chapter 3 -> Chapter 4
+    function unlockRadar() {
+      let pw = document.getElementById("radar-pw").value.toLowerCase().trim();
+      if (pw === "node07-0314") {
+        document.getElementById("radar-locked").style.display = "none";
+        document.getElementById("radar-unlocked").style.display = "block";
+        document.getElementById("relay-icon").style.display = "block";
+        document.getElementById("chapter-status").innerText = "Current Progress: Chapter 4 of 4 (Verify relay.log)";
+      } else {
+        document.getElementById("radar-error").innerText = "Wrong signal code. Check Wonder-link & Mom's chat.";
+      }
+    }
+
+    // Chapter 4 -> Rescue Ready
+    function unlockRelay() {
+      let pw = document.getElementById("relay-pw").value.toLowerCase().trim();
+      if (pw === "19-473") {
+        document.getElementById("relay-locked").style.display = "none";
+        document.getElementById("relay-unlocked").style.display = "block";
+        document.body.classList.remove("glitch-mode");
+      } else {
+        document.getElementById("relay-error").innerText = "Wrong override. Check Trash notes (43 x 11).";
+      }
+    }
+
     function triggerTrueEnding() {
       document.getElementById("news-alert-box").className = "retro-card";
-      document.getElementById("news-alert-box").innerHTML = "<b>[UPDATE: FOUND SAFE]</b><br>Local kid <b>Emiiiiii_woni</b> was located safe after a GPS rescue ping from her computer led searchers to her trail in the fog!";
+      document.getElementById("news-alert-box").innerHTML = "<b>[UPDATE: FOUND SAFE]</b><br>Local kid <b>AMI M.</b> was located safe after a GPS rescue ping from her computer led searchers to her trail in the fog!";
       document.getElementById("news-status-text").innerHTML = "<b>Status:</b> Safe at home.";
+      document.getElementById("chapter-status").innerText = "Current Progress: Complete!";
       openApp("ending-win");
     }
 
     function switchContact(who) {
-      document.getElementById("contact-Bella").style.display = "none";
+      document.getElementById("contact-bella").style.display = "none";
       document.getElementById("contact-vivian").style.display = "none";
+      document.getElementById("contact-gc").style.display = "none";
       document.getElementById("contact-unknown").style.display = "none";
+      document.getElementById("contact-mom").style.display = "none";
+      document.getElementById("contact-ranger").style.display = "none";
       document.getElementById("contact-" + who).style.display = "block";
     }
 
-    function startBelChat() {
-      let chatLog = document.getElementById("chat-log-Bella");
-      chatLog.innerHTML += "<p><b>visitor:</b> hey uhh i found this pc... emi is missing</p>";
-      document.getElementById("bel-choices").style.display = "none";
-      document.getElementById("bel-free-box").style.display = "flex";
+    function startBellaChat() {
+      let chatLog = document.getElementById("chat-log-bella");
+      chatLog.innerHTML += "<p><b>visitor:</b> hey uhh i found this pc... Ami is missing</p>";
+      document.getElementById("bella-choices").style.display = "none";
+      document.getElementById("bella-free-box").style.display = "flex";
 
       setTimeout(() => {
-        let firstQ = belQuestions.splice(0, 1)[0];
+        let firstQ = bellaQuestions.splice(0, 1)[0];
         chatLog.innerHTML += "<p><b>Bella:</b> " + firstQ + "</p>";
         chatLog.scrollTop = chatLog.scrollHeight;
       }, 500);
     }
 
-    function sendBelChat() {
-      let inputBox = document.getElementById("bel-input");
+    function sendBellaChat() {
+      let inputBox = document.getElementById("bella-input");
       let rawText = inputBox.value.trim();
       if (rawText === "") return;
 
       let msg = rawText.toLowerCase();
-      let chatLog = document.getElementById("chat-log-bel");
+      let chatLog = document.getElementById("chat-log-bella");
       let safeText = rawText.replace(/</g, "&lt;").replace(/>/g, "&gt;");
       chatLog.innerHTML += "<p><b>visitor:</b> " + safeText + "</p>";
       inputBox.value = "";
@@ -812,12 +929,12 @@
       } else if (msg.includes("password") || msg.includes("pw") || msg.includes("diary")) {
         reply = "she never told me the exact code!! she said the clues are in Playlist and Wonder-link!!";
       } else if (msg.includes("illit") || msg.includes("kpop") || msg.includes("wonhee")) {
-        reply = "how are u talking about kpop right now emi is literally missing 😭😭";
+        reply = "how are u talking about kpop right now Ami is literally missing 😭😭";
       } else if (msg.includes("fog") || msg.includes("3:14") || msg.includes("walk")) {
         reply = "WAIT U SAW HER 3:12 AM POST?! omg unlock the hidden vault.zip folder on her desktop!!";
-      } else if (belQuestions.length > 0) {
-        let randomIndex = Math.floor(Math.random() * belQuestions.length);
-        reply = belQuestions.splice(randomIndex, 1)[0];
+      } else if (bellaQuestions.length > 0) {
+        let randomIndex = Math.floor(Math.random() * bellaQuestions.length);
+        reply = bellaQuestions.splice(randomIndex, 1)[0];
       } else {
         reply = "what? idk what ur saying—just hurry up and check her files!!";
       }
@@ -828,28 +945,55 @@
       }, 500);
     }
 
-    function replyMinji(topic) {
-      let chatLog = document.getElementById("chat-log-minji");
-      if (topic === "who is this?") {
-        chatLog.innerHTML += "<p><b>visitor:</b> emi is reported missing</p>";
+    function replyVivian(topic) {
+      let chatLog = document.getElementById("chat-log-vivian");
+      if (topic === "missing") {
+        chatLog.innerHTML += "<p><b>visitor:</b> Ami is reported missing</p>";
         setTimeout(() => {
-          chatLog.innerHTML += "<p><b>vivan(from dance):</b> WHAT?! she never showed up to dance practice today!! check her Trash folder for her drawing date to unlock her vault!! 😨</p>";
+          chatLog.innerHTML += "<p><b>vivian(from dance):</b> WHAT?! she never showed up to dance practice today!! check her Trash folder for her drawing date to unlock her vault!! 😨</p>";
           chatLog.scrollTop = chatLog.scrollHeight;
         }, 500);
       } else {
         chatLog.innerHTML += "<p><b>visitor:</b> when was her drawing?</p>";
         setTimeout(() => {
-          chatLog.innerHTML += "<p><b>minji_dance💃:</b> she threw the date in her Trash folder—please find out where she went!!</p>";
+          chatLog.innerHTML += "<p><b>vivian(from dance):</b> she threw the date in her Trash folder—please find out where she went!!</p>";
           chatLog.scrollTop = chatLog.scrollHeight;
         }, 500);
       }
+    }
+
+    function replyGC() {
+      let chatLog = document.getElementById("chat-log-gc");
+      chatLog.innerHTML += "<p><b>visitor:</b> she went missing in the fog</p>";
+      setTimeout(() => {
+        chatLog.innerHTML += "<p><b>sora_illit:</b> WAIT FR?! check her Diary and Playlist right now pls update us 😭😭</p>";
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }, 500);
     }
 
     function replyUnknown() {
       let chatLog = document.getElementById("chat-log-unknown");
       chatLog.innerHTML += "<p><b>visitor:</b> how do we find her?!</p>";
       setTimeout(() => {
-        chatLog.innerHTML += "<p><b>unknown_user❓:</b> Decrypt <b>vault.zip</b> to pull her last GPS signal from the fog.</p>";
+        chatLog.innerHTML += "<p><b>unknown_user❓:</b> Decrypt <b>vault.zip</b> first, then scan the trails in <b>radar.exe</b>.</p>";
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }, 500);
+    }
+
+    function replyMom() {
+      let chatLog = document.getElementById("chat-log-mom");
+      chatLog.innerHTML += "<p><b>visitor:</b> where do I find the node?</p>";
+      setTimeout(() => {
+        chatLog.innerHTML += "<p><b>Mom:</b> Open <b>Wonder-link</b>! It lists her node name and last ping time right at the top.</p>";
+        chatLog.scrollTop = chatLog.scrollHeight;
+      }, 500);
+    }
+
+    function replyRanger() {
+      let chatLog = document.getElementById("chat-log-ranger");
+      chatLog.innerHTML += "<p><b>visitor:</b> how do I do 43 x 11 fast?</p>";
+      setTimeout(() => {
+        chatLog.innerHTML += "<p><b>ranger_04:</b> Split 4 and 3, put 4 + 3 in the middle. Enter day-answer in relay.log.</p>";
         chatLog.scrollTop = chatLog.scrollHeight;
       }, 500);
     }
