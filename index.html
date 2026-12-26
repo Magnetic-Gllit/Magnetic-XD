@@ -265,154 +265,124 @@
 
     .btn { cursor: pointer; }
 
-    /* ================= PART 2: ACAI-EXE (EVAN, LIGHT BLUE) ================= */
+    /* ================= PART 2: ACAI-EXE (SAME LAYOUT, LIGHT BLUE) ================= */
     #part2-root {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 3000;
-      background-color: #bfe6ff;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
-      background-size: 28px 28px;
+      background-color: #bce4ff;
+      background-image: radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 24px 24px;
       color: #102a43;
-      flex-direction: column;
-      justify-content: space-between;
       transition: background-color 0.4s;
     }
 
-    #part2-root.active { display: flex; }
-    #part2-root.deep-pines { background-color: #8cc9f0; }
+    #part2-root.active { display: block; }
 
-    #p2-login-screen {
+    #part2-root.tower-mode {
+      background-color: #0e2438;
+      background-image: radial-gradient(#3877a8 1px, transparent 1px);
+    }
+
+    #part2-root.dawn-mode {
+      background-color: #d6f0ff;
+      background-image: radial-gradient(#ffffff 1px, transparent 1px);
+    }
+
+    #p2-boot {
       position: fixed;
       inset: 0;
-      background: linear-gradient(180deg, #9ed5fa 0%, #d8f0ff 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 3500;
-    }
-
-    .p2-top-bar {
-      height: 44px;
-      background-color: #27567a;
-      color: #f0f9ff;
-      border-bottom: 3px solid #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 14px;
-      gap: 10px;
-    }
-
-    .signal-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 18px;
-    }
-
-    .signal-track {
-      width: 110px;
-      height: 14px;
-      background-color: #102a43;
-      border: 2px solid #d8f0ff;
-    }
-
-    #signal-fill {
-      width: 25%;
-      height: 100%;
-      background-color: #7dd3fc;
-      transition: width 0.35s;
-    }
-
-    .stage-area {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .panel {
-      display: none;
-      width: 470px;
-      max-width: 94vw;
-      max-height: 76vh;
-      overflow-y: auto;
-      background-color: #f0f9ff;
-      color: #102a43;
-      border-top: 3px solid #ffffff;
-      border-left: 3px solid #ffffff;
-      border-right: 3px solid #27567a;
-      border-bottom: 3px solid #27567a;
-    }
-
-    .panel.active { display: block; }
-
-    .panel-head {
-      background-color: #468faf;
-      color: #ffffff;
-      padding: 5px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-    }
-
-    .panel-body { padding: 16px; text-align: left; }
-
-    .sky-box {
-      background-color: #dff2ff;
-      border: 2px dashed #468faf;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .night-box {
-      background-color: #102a43;
+      background-color: #091724;
       color: #bae6fd;
-      border: 2px solid #7dd3fc;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .dock {
-      height: 58px;
+      padding: 24px;
+      font-size: 20px;
+      z-index: 3600;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 10px 8px 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .p2-btn, .p2-input {
-      font-family: 'VT323', monospace;
-      font-size: 18px;
-      background-color: #e6f4ff;
+    #p2-login {
+      position: fixed;
+      inset: 0;
+      background-color: #8cc9f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 3400;
+    }
+
+    #part2-root .login-top-bar,
+    #part2-root .login-bottom-bar {
+      background-color: #2b648f;
+    }
+
+    #part2-root .user-tile,
+    #part2-root .window {
+      background-color: #f0f9ff;
+      border-right-color: #2b648f;
+      border-bottom-color: #2b648f;
       color: #102a43;
-      border-top: 2px solid #ffffff;
-      border-left: 2px solid #ffffff;
-      border-right: 2px solid #27567a;
-      border-bottom: 2px solid #27567a;
-      padding: 4px 10px;
     }
 
-    .p2-btn { cursor: pointer; display: inline-block; }
-    .p2-btn.current { background-color: #27567a; color: #ffffff; }
+    #part2-root .user-avatar {
+      background-color: #d8f0ff;
+      border-color: #468faf;
+      color: #2b648f;
+    }
+
+    #part2-root .title-bar {
+      background-color: #468faf;
+    }
+
+    #part2-root .close-btn,
+    #part2-root .btn,
+    #part2-root input {
+      background-color: #e2f3ff;
+      color: #102a43;
+      border-right-color: #2b648f;
+      border-bottom-color: #2b648f;
+    }
+
+    #part2-root .pixel-box {
+      background-color: #f0f9ff;
+      color: #2b648f;
+      border-right-color: #2b648f;
+      border-bottom-color: #2b648f;
+    }
+
+    #part2-root .icon-label {
+      background-color: #f0f9ff;
+      border-color: #2b648f;
+      color: #102a43;
+    }
+
+    #part2-root .retro-card {
+      border-color: #468faf;
+      background-color: #dff2ff;
+    }
+
+    #part2-root .horror-card {
+      border-color: #7dd3fc;
+      background-color: #0b1f33;
+      color: #bae6fd;
+    }
+
+    #part2-root .chat-box {
+      border-color: #2b648f;
+    }
+
+    #part2-root .taskbar {
+      background-color: #9ad1f5;
+      color: #102a43;
+    }
   </style>
 </head>
 <body>
 
-  <!-- ================= PART 1: MAGNETIC-XD OS ================= -->
+  <!-- ================= PART 1: MAGNETIC-XD OS (AMI) ================= -->
   <div id="part1-root">
-    <!-- 0. BIOS Boot Screen -->
     <div id="boot-screen">
       <div>
         <p>MAGNETIC-XD BIOS v2.04 (C) 2004</p>
@@ -426,7 +396,6 @@
       </div>
     </div>
 
-    <!-- 1. PC Login Screen -->
     <div id="login-screen">
       <div class="login-top-bar">
         <span style="font-size: 25px;"><b>Magnetic-XD</b> OS</span>
@@ -467,7 +436,6 @@
       </div>
     </div>
 
-    <!-- 2. Desktop Icons -->
     <div class="desktop-icons">
       <div class="icon" onclick="openApp('news-win')">
         <div class="pixel-box" style="color: #a61c4c;">NWS</div>
@@ -519,7 +487,6 @@
       </div>
     </div>
 
-    <!-- 3. Pop-Up App Windows -->
     <div id="quest-win" class="window app-window">
       <div class="title-bar">
         <span>mission_brief.exe</span>
@@ -831,149 +798,226 @@
       </div>
     </div>
 
-    <!-- 4. Taskbar -->
     <div class="taskbar">
       <button class="btn" onclick="openApp('quest-win')">Mission</button>
       <span id="clock">03:14 AM</span>
     </div>
   </div>
 
-  <!-- ================= PART 2: ACAI-EXE (EVAN) ================= -->
+  <!-- ================= PART 2: ACAI-EXE (EVAN, SAME LAYOUT, NEW STORY & ENDING) ================= -->
   <div id="part2-root">
-    <div id="p2-login-screen">
-      <div class="panel active" style="width: 390px;">
-        <div class="panel-head">
-          <span>acai-exe // EVAN FIELD UNIT</span>
+    <div id="p2-boot">
+      <div>
+        <p>ACAI-EXE BIOS v1.09 // FOREST RELAY</p>
+        <p>Color Profile: SKY_BLUE_16BIT</p>
+        <p>Paired Host: Ami-woniiiii (Node #07)</p>
+        <p style="color: #7dd3fc;">ALERT: Evan drifted past the pine boundary — unknown radio humming inside the woods.</p>
+      </div>
+      <div>
+        <button class="btn" style="background: #102a43; color: #e0f2fe; border-color: #7dd3fc;" onclick="skipP2Boot()">Skip Boot &gt;&gt;</button>
+      </div>
+    </div>
+
+    <div id="p2-login">
+      <div class="login-top-bar">
+        <span style="font-size: 25px;"><b>acai-exe</b> OS</span>
+        <span>Part 2 // Forest Build</span>
+      </div>
+
+      <div class="login-split">
+        <div class="login-left" style="color: #102a43;">
+          <div style="font-size: 36px; font-weight: bold; color: #ffffff; text-shadow: 2px 2px #2b648f;">acai-exe</div>
+          <p style="margin-top: 6px;">Sign in to <b>Evan's</b> linked laptop</p>
         </div>
-        <div class="panel-body">
-          <p style="margin-top: 0;"><b>Evan</b> slipped off the ridge trail into the pine forest after rain. His pocket deck stayed paired with <b>Ami</b> on Node #07.</p>
-          <p style="font-size: 18px; color: #27567a;">Passcode: 5-member group behind ACAI (lowercase).</p>
+
+        <div class="login-divider"></div>
+
+        <div>
+          <div class="user-tile">
+            <div class="user-avatar">EVN</div>
+            <div style="flex: 1;">
+              <div style="font-size: 24px;"><b>evan_coer</b></div>
+              <div style="font-size: 17px; color: #2b648f; margin-bottom: 8px;">Linked with: Ami-woniiiii🪽</div>
+              <div style="display: flex; gap: 6px;">
+                <input type="password" id="p2-pw-input" placeholder="Password" style="width: 155px;">
+                <button class="btn" onclick="unlockPart2()">&rarr;</button>
+                <button class="btn" onclick="toggleP2Hint()">?</button>
+              </div>
+              <p id="p2-hint" style="display: none; color: #2b648f; font-size: 17px; margin: 8px 0 0 0;">
+                Hint: the 5-member boy group who sings ACAI (lowercase)!
+              </p>
+              <p id="p2-err" style="color: #9e1946; font-size: 18px; margin: 6px 0 0 0;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="login-bottom-bar">
+        <button class="btn" onclick="backToPart1()">&lt;&lt; Back to Ami's PC</button>
+        <span style="font-size: 17px;">Favorite color: light blue // Faves: Juhoon &amp; Keonho</span>
+      </div>
+    </div>
+
+    <div class="desktop-icons">
+      <div class="icon" onclick="openApp('p2-ami-win')">
+        <div class="pixel-box">LNK</div>
+        <span class="icon-label">Ami_Link</span>
+      </div>
+      <div class="icon" onclick="openApp('p2-cortis-win')">
+        <div class="pixel-box">WAV</div>
+        <span class="icon-label">CORTIS_Mix</span>
+      </div>
+      <div class="icon" onclick="openApp('p2-cam-win')">
+        <div class="pixel-box">CAM</div>
+        <span class="icon-label">Forest_Cam</span>
+      </div>
+      <div class="icon" onclick="openApp('p2-trail-win')">
+        <div class="pixel-box">TXT</div>
+        <span class="icon-label">trail_log</span>
+      </div>
+      <div id="tape-icon" class="icon" style="display: none;" onclick="openApp('p2-tape-win')">
+        <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">REC</div>
+        <span class="icon-label" style="background: #0b1f33; color: #bae6fd;">cabin_tape</span>
+      </div>
+      <div id="switch-icon" class="icon" style="display: none;" onclick="openApp('p2-switch-win')">
+        <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">PWR</div>
+        <span class="icon-label" style="background: #0b1f33; color: #bae6fd;">tower_switch</span>
+      </div>
+    </div>
+
+    <div id="p2-brief-win" class="window app-window">
+      <div class="title-bar">
+        <span>acai-exe // brief</span>
+        <button class="close-btn" onclick="closeApp('p2-brief-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <p><b>PART 2: LOST IN THE PINES (3 LOCKS)</b></p>
+        <p><b>Evan</b> took a wrong turn into the deep forest and stumbled onto an old fire-lookout cabin humming with static. His laptop is bridged directly to <b>Ami</b> — find out what's running inside the cabin.</p>
+        <p id="p2-status" style="color: #2b648f;">Progress: Step 1 of 3 (Unlock trail_log)</p>
+        <div style="text-align: center;">
+          <button class="btn" onclick="closeApp('p2-brief-win')">Explore Desktop</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="p2-ami-win" class="window app-window" style="width: 400px;">
+      <div class="title-bar">
+        <span>Ami_Link // Bridged Chat</span>
+        <button class="close-btn" onclick="closeApp('p2-ami-win')">X</button>
+      </div>
+      <div class="window-body">
+        <div id="p2-chat-log" class="chat-box">
+          <p><b>Ami-woniiiii🪽:</b> evan wait i'm connected to your blue screen! why are you surrounded by pine trees??</p>
+          <p><b>evan_coer:</b> got turned around in the woods and found a wooden lookout cabin buzzing like a giant speaker</p>
+          <p><b>Ami-woniiiii🪽:</b> my rooftop antenna shows the cabin dish pointing <b>east</b>! check Forest_Cam for the door number too</p>
+        </div>
+        <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn" onclick="p2Chat('faves')">Ask Ami: "who are my faves again?"</button>
+          <button class="btn" onclick="p2Chat('dish')">Ask Ami: "which way is the dish?"</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="p2-cortis-win" class="window app-window">
+      <div class="title-bar">
+        <span>CORTIS_Mix.wav</span>
+        <button class="close-btn" onclick="closeApp('p2-cortis-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div class="retro-card">
+          <b>Group:</b> CORTIS<br>
+          <b>Evan's faves:</b> Juhoon &amp; Keonho<br>
+          <b>Now playing:</b> ACAI
+        </div>
+        <p>Saved note: "painted my desktop light blue so it matches the clear sky above the trees."</p>
+      </div>
+    </div>
+
+    <div id="p2-cam-win" class="window app-window">
+      <div class="title-bar">
+        <span>Forest_Cam // Snapshot</span>
+        <button class="close-btn" onclick="closeApp('p2-cam-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div class="retro-card">
+          <b>FRAME #01 — TIMBER CABIN</b><br>
+          Rain-soaked stairs leading up to a steel door stenciled with unit number <b>42</b>. A tiny light blue LED blinks beside the lock.
+        </div>
+      </div>
+    </div>
+
+    <div id="p2-trail-win" class="window app-window">
+      <div class="title-bar">
+        <span>trail_log.txt</span>
+        <button class="close-btn" onclick="closeApp('p2-trail-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div id="trail-lock" class="retro-card">
+          <b>ENTRY LOCKED</b>
+          <p style="margin: 6px 0;">Format: (Evan's first fave: Juhoon)-(cabin door #)</p>
           <div style="display: flex; gap: 6px;">
-            <input class="p2-input" type="password" id="p2-login-pw" placeholder="Enter passcode" style="flex: 1;">
-            <button class="p2-btn" onclick="unlockField()">Boot &rarr;</button>
+            <input type="text" id="trail-pw" placeholder="name-00" style="flex: 1;">
+            <button class="btn" onclick="unlockTrail()">Unlock</button>
           </div>
-          <p id="p2-login-err" style="color: #9e1946; margin: 8px 0 0 0;"></p>
+          <p id="trail-err" style="color: #9e1946; margin: 6px 0 0 0;"></p>
+        </div>
+        <div id="trail-open" class="horror-card" style="display: none;">
+          <b>INSIDE CABIN 42:</b><br>
+          Nobody lives here — it's an old weather relay that got stuck repeating a loud loop over Node #07. That's what scrambled the whole forest tonight! Open <b>cabin_tape</b> on the desktop.
         </div>
       </div>
     </div>
 
-    <div class="p2-top-bar">
-      <span><b>acai-exe</b> // EVAN &harr; AMI</span>
-      <div class="signal-wrap">
-        <span id="signal-label">LINK 25%</span>
-        <div class="signal-track"><div id="signal-fill"></div></div>
+    <div id="p2-tape-win" class="window app-window">
+      <div class="title-bar" style="background-color: #0b1f33;">
+        <span>cabin_tape.wav</span>
+        <button class="close-btn" onclick="closeApp('p2-tape-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div id="tape-lock" class="horror-card">
+          <b>REEL LOCKED</b>
+          <p style="margin: 6px 0;">Format: (Evan's second fave: Keonho)-(dish direction from Ami_Link)</p>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="tape-pw" placeholder="name-dir" style="flex: 1;">
+            <button class="btn" onclick="unlockTape()">Play</button>
+          </div>
+          <p id="tape-err" style="margin: 6px 0 0 0;"></p>
+        </div>
+        <div id="tape-open" class="horror-card" style="display: none;">
+          <b>TAPE TRANSCRIPT:</b><br>
+          "Automated loop active. To shut off the rogue broadcast without losing the voice link to Node #07, enter <b>acai-off</b> inside <b>tower_switch</b>."
+        </div>
       </div>
     </div>
 
-    <div class="stage-area">
-      <div id="tab-radio" class="panel active">
-        <div class="panel-head">
-          <span>ami_radio // Live Relay</span>
-          <span>NODE #07</span>
-        </div>
-        <div class="panel-body">
-          <div id="radio-feed" class="sky-box">
-            <p><b>Ami:</b> evan i hear static! your blue field deck just locked onto my PC over Node #07.</p>
-            <p><b>Evan:</b> trees are super thick out here. compass wants one of my two faves (Juhoon) + debut year.</p>
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button class="p2-btn" onclick="pingAmi('members')">Ask Ami: Evan's faves</button>
-            <button class="p2-btn" onclick="pingAmi('bridge')">Ask Ami: final code</button>
-          </div>
-        </div>
+    <div id="p2-switch-win" class="window app-window">
+      <div class="title-bar" style="background-color: #0b1f33;">
+        <span>tower_switch.exe</span>
+        <button class="close-btn" onclick="closeApp('p2-switch-win')">X</button>
       </div>
-
-      <div id="tab-cortis" class="panel">
-        <div class="panel-head">
-          <span>cortis_card.ref</span>
-          <span>SAVED</span>
-        </div>
-        <div class="panel-body">
-          <div class="sky-box">
-            <b>CORTIS</b> — 5 members, debuted <b>2025</b><br>
-            <b>Evan's faves:</b> Keonho &amp; Juhoon<br>
-            <b>Lineup:</b> James, Juhoon, Martin, Seonghyeon, Keonho<br>
-            <b>Track on loop:</b> ACAI (GREENGREEN)
+      <div class="window-body" style="text-align: left;">
+        <div id="switch-lock" class="horror-card">
+          <b>ROGUE TRANSMITTER BREAKER</b>
+          <p style="margin: 6px 0;">Enter breaker command from cabin_tape:</p>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="switch-pw" placeholder="word-word" style="flex: 1;">
+            <button class="btn" onclick="unlockSwitch()">Flip Switch</button>
           </div>
+          <p id="switch-err" style="margin: 6px 0 0 0;"></p>
         </div>
-      </div>
-
-      <div id="tab-compass" class="panel">
-        <div class="panel-head">
-          <span>compass.sys // Stage 1</span>
-          <span>FOREST</span>
-        </div>
-        <div class="panel-body">
-          <div id="s1-lock" class="night-box">
-            <b>CALIBRATE COMPASS</b>
-            <p style="margin: 6px 0;">Format: (Evan's first fave: Juhoon)-(debut year)</p>
-            <input class="p2-input" type="text" id="s1-pw" placeholder="name-0000" style="width: 185px;">
-            <button class="p2-btn" onclick="unlockStage1()">Calibrate</button>
-            <p id="s1-err" style="margin: 6px 0 0 0;"></p>
-          </div>
-          <div id="s1-fork" class="sky-box" style="display: none;">
-            <b>FORK IN THE PINES:</b>
-            <p>Ami spots the dry creek ridge running <b>East</b>. Which path should Evan take?</p>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button class="p2-btn" onclick="pickPath('west')">West Hollow</button>
-              <button class="p2-btn" onclick="pickPath('east')">East Ridge</button>
-              <button class="p2-btn" onclick="pickPath('south')">South Ravine</button>
-            </div>
-            <p id="fork-msg" style="margin: 8px 0 0 0;"></p>
-          </div>
-        </div>
-      </div>
-
-      <div id="tab-memo" class="panel">
-        <div class="panel-head">
-          <span>voice_memo.wav // Stage 2</span>
-          <span>AUDIO</span>
-        </div>
-        <div class="panel-body">
-          <div id="s2-lock" class="night-box">
-            <b>DECODE EVAN'S MEMO</b>
-            <p style="margin: 6px 0;">Format: (Evan's other fave: Keonho)-(East Ridge marker #)</p>
-            <input class="p2-input" type="text" id="s2-pw" placeholder="name-00" style="width: 185px;">
-            <button class="p2-btn" onclick="unlockStage2()">Play</button>
-            <p id="s2-err" style="margin: 6px 0 0 0;"></p>
-          </div>
-          <div id="s2-open" class="sky-box" style="display: none;">
-            <b>MEMO PLAYBACK:</b>
-            <p>"Passed post 14! I can see the lights near the ranger gate from here — just need Ami to echo my flare code across Node 07."</p>
-          </div>
-        </div>
-      </div>
-
-      <div id="tab-flare" class="panel">
-        <div class="panel-head">
-          <span>flare_bridge.exe // Stage 3</span>
-          <span>RESCUE</span>
-        </div>
-        <div class="panel-body">
-          <div id="s3-lock" class="night-box">
-            <b>SEND LINKED FLARE</b>
-            <p style="margin: 6px 0;">Format: (track)-(friend name)-(2-digit node)</p>
-            <input class="p2-input" type="text" id="s3-pw" placeholder="song-name-00" style="width: 205px;">
-            <button class="p2-btn" onclick="unlockStage3()">Send</button>
-            <p id="s3-err" style="margin: 6px 0 0 0;"></p>
-          </div>
-          <div id="s3-open" class="sky-box" style="display: none;">
-            <b>SIGNAL 100% — EVAN OUT OF THE FOREST!</b>
-            <p>Ami relayed the Node #07 flare straight to the gatehouse. Evan walked out of the pines laughing with his light blue deck still playing ACAI.</p>
-            <div style="margin-top: 10px;">
-              <button class="p2-btn" onclick="backToPart1()">&lt;&lt; Back to Magnetic-XD OS</button>
-            </div>
+        <div id="switch-open" class="retro-card" style="display: none;">
+          <b>ENDING: ABOVE THE TREELINE</b><br>
+          The hum dies out all at once and the forest goes dead quiet. Instead of heading back down in the dark, Evan climbs onto the lookout deck, brews a thermos of tea, and stays on the clear tower radio with Ami watching the sky turn pale blue over the pines.
+          <div style="margin-top: 10px;">
+            <button class="btn" onclick="backToPart1()">&lt;&lt; Back to Magnetic-XD OS</button>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="dock">
-      <button id="dock-radio" class="p2-btn current" onclick="showTab('radio')">ami_radio</button>
-      <button id="dock-cortis" class="p2-btn" onclick="showTab('cortis')">cortis_card</button>
-      <button id="dock-compass" class="p2-btn" onclick="showTab('compass')">compass.sys</button>
-      <button id="dock-memo" class="p2-btn" style="display: none;" onclick="showTab('memo')">voice_memo</button>
-      <button id="dock-flare" class="p2-btn" style="display: none;" onclick="showTab('flare')">flare_bridge</button>
+    <div class="taskbar">
+      <button class="btn" onclick="openApp('p2-brief-win')">Brief</button>
+      <span>acai-exe // Cabin 42</span>
     </div>
   </div>
 
@@ -1135,7 +1179,7 @@
       }
     }
 
-    /* ================= SWITCH TO / FROM PART 2 ================= */
+    /* ================= PART 2: ACAI-EXE LOGIC ================= */
     function launchPart2() {
       document.getElementById('part1-root').style.display = 'none';
       document.getElementById('part2-root').classList.add('active');
@@ -1146,89 +1190,63 @@
       document.getElementById('part1-root').style.display = 'block';
     }
 
-    function setSignal(pct) {
-      document.getElementById('signal-fill').style.width = pct + '%';
-      document.getElementById('signal-label').textContent = 'LINK ' + pct + '%';
+    function skipP2Boot() {
+      document.getElementById('p2-boot').style.display = 'none';
     }
 
-    function showTab(name) {
-      ['radio', 'cortis', 'compass', 'memo', 'flare'].forEach((t) => {
-        document.getElementById('tab-' + t).classList.toggle('active', t === name);
-        document.getElementById('dock-' + t).classList.toggle('current', t === name);
-      });
+    function toggleP2Hint() {
+      const h = document.getElementById('p2-hint');
+      h.style.display = h.style.display === 'none' ? 'block' : 'none';
     }
 
-    function unlockField() {
-      const val = document.getElementById('p2-login-pw').value.trim().toLowerCase();
+    function unlockPart2() {
+      const val = document.getElementById('p2-pw-input').value.trim().toLowerCase();
       if (val === 'cortis') {
-        document.getElementById('p2-login-screen').style.display = 'none';
+        document.getElementById('p2-login').style.display = 'none';
+        openApp('p2-brief-win');
       } else {
-        document.getElementById('p2-login-err').textContent = 'Wrong passcode! Try cortis.';
+        document.getElementById('p2-err').textContent = 'Wrong password! Click ? for a hint.';
       }
     }
 
-    document.getElementById('p2-login-pw').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') unlockField();
+    document.getElementById('p2-pw-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlockPart2();
     });
 
-    function pingAmi(topic) {
-      const feed = document.getElementById('radio-feed');
-      const p = document.createElement('p');
-      if (topic === 'members') {
-        p.innerHTML = '<b>Ami:</b> your two faves are Juhoon and Keonho, and CORTIS debuted in 2025!';
+    function p2Chat(topic) {
+      if (topic === 'faves') {
+        addMsg('p2-chat-log', 'Ami-woniiiii🪽', 'your two CORTIS faves are Juhoon and Keonho!');
       } else {
-        p.innerHTML = '<b>Ami:</b> pair acai, my name (ami), and our shared node (07) with dashes!';
-      }
-      feed.appendChild(p);
-      feed.scrollTop = feed.scrollHeight;
-    }
-
-    function unlockStage1() {
-      const val = document.getElementById('s1-pw').value.trim().toLowerCase();
-      if (val === 'juhoon-2025') {
-        document.getElementById('s1-lock').style.display = 'none';
-        document.getElementById('s1-fork').style.display = 'block';
-        document.getElementById('part2-root').classList.add('deep-pines');
-        setSignal(45);
-      } else {
-        document.getElementById('s1-err').textContent = 'Try juhoon-2025 (check cortis_card).';
+        addMsg('p2-chat-log', 'Ami-woniiiii🪽', 'the dish points east — type east after the dash!');
       }
     }
 
-    function pickPath(dir) {
-      const msg = document.getElementById('fork-msg');
-      if (dir === 'east') {
-        msg.innerHTML = '<b>Spot on!</b> East Ridge shows trail marker <b>14</b>. voice_memo is now unlocked in the dock!';
-        document.getElementById('dock-memo').style.display = 'inline-block';
-        setSignal(60);
+    function unlockTrail() {
+      const val = document.getElementById('trail-pw').value.trim().toLowerCase();
+      if (val === 'juhoon-42') {
+        document.getElementById('trail-lock').style.display = 'none';
+        document.getElementById('trail-open').style.display = 'block';
+        document.getElementById('part2-root').classList.add('tower-mode');
+        document.getElementById('tape-icon').style.display = 'block';
+        document.getElementById('p2-status').textContent = 'Progress: Step 2 of 3 (Play cabin_tape)';
       } else {
-        msg.textContent = 'Signal dipped in the fog — Ami says try the East Ridge!';
+        document.getElementById('trail-err').textContent = 'Try juhoon-42 (check Forest_Cam).';
       }
     }
 
-    function unlockStage2() {
-      const val = document.getElementById('s2-pw').value.trim().toLowerCase();
-      if (val === 'keonho-14' || val === 'keono-14') {
-        document.getElementById('s2-lock').style.display = 'none';
-        document.getElementById('s2-open').style.display = 'block';
-        document.getElementById('dock-flare').style.display = 'inline-block';
-        setSignal(80);
+    function unlockTape() {
+      const val = document.getElementById('tape-pw').value.trim().toLowerCase();
+      if (val === 'keonho-east' || val === 'keono-east') {
+        document.getElementById('tape-lock').style.display = 'none';
+        document.getElementById('tape-open').style.display = 'block';
+        document.getElementById('switch-icon').style.display = 'block';
+        document.getElementById('p2-status').textContent = 'Progress: Step 3 of 3 (Flip tower_switch)';
       } else {
-        document.getElementById('s2-err').textContent = 'Use keonho (or keono) + marker 14.';
+        document.getElementById('tape-err').textContent = 'Use keonho (or keono) + east.';
       }
     }
 
-    function unlockStage3() {
-      const val = document.getElementById('s3-pw').value.trim().toLowerCase();
-      if (val === 'acai-ami-07') {
-        document.getElementById('s3-lock').style.display = 'none';
-        document.getElementById('s3-open').style.display = 'block';
-        document.getElementById('part2-root').classList.remove('deep-pines');
-        setSignal(100);
-      } else {
-        document.getElementById('s3-err').textContent = 'Try acai-ami-07.';
-      }
-    }
-  </script>
-</body>
-</html>
+    function unlockSwitch() {
+      const val = document.getElementById('switch-pw').value.trim().toLowerCase();
+      if (val === 'acai-off') {
+        document.getElementById('switch-lock').style.display = 'none
