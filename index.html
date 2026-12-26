@@ -1249,4 +1249,15 @@
     function unlockSwitch() {
       const val = document.getElementById('switch-pw').value.trim().toLowerCase();
       if (val === 'acai-off') {
-        document.getElementById('switch-lock').style.display = 'none
+        document.getElementById('switch-lock').style.display = 'none';
+        document.getElementById('switch-open').style.display = 'block';
+        document.getElementById('part2-root').classList.remove('tower-mode');
+        document.getElementById('part2-root').classList.add('dawn-mode');
+        document.getElementById('p2-status').textContent = 'Ending Unlocked: Above the Treeline';
+      } else {
+        document.getElementById('switch-err').textContent = 'Check cabin_tape for the breaker command.';
+      }
+    }
+  </script>
+</body>
+</html>
