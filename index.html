@@ -159,7 +159,7 @@
     .desktop-icons {
       padding: 14px;
       display: grid;
-      grid-template-columns: repeat(2, 100px);
+      grid-template-columns: repeat(2, 104px);
       gap: 12px;
       width: fit-content;
     }
@@ -332,9 +332,7 @@
       color: #2b648f;
     }
 
-    #part2-root .title-bar {
-      background-color: #468faf;
-    }
+    #part2-root .title-bar { background-color: #468faf; }
 
     #part2-root .close-btn,
     #part2-root .btn,
@@ -369,9 +367,7 @@
       color: #bae6fd;
     }
 
-    #part2-root .chat-box {
-      border-color: #2b648f;
-    }
+    #part2-root .chat-box { border-color: #2b648f; }
 
     #part2-root .taskbar {
       background-color: #9ad1f5;
@@ -381,7 +377,7 @@
 </head>
 <body>
 
-  <!-- ================= PART 1: MAGNETIC-XD OS (AMI) ================= -->
+  <!-- ================= PART 1: MAGNETIC-XD OS (AMI — ORIGINAL) ================= -->
   <div id="part1-root">
     <div id="boot-screen">
       <div>
@@ -804,14 +800,14 @@
     </div>
   </div>
 
-  <!-- ================= PART 2: ACAI-EXE (EVAN, SAME LAYOUT, NEW STORY & ENDING) ================= -->
+  <!-- ================= PART 2: ACAI-EXE (EVAN, LIGHT BLUE, 6 HARDER CHAPTERS) ================= -->
   <div id="part2-root">
     <div id="p2-boot">
       <div>
-        <p>ACAI-EXE BIOS v1.09 // FOREST RELAY</p>
+        <p>ACAI-EXE BIOS v2.06 // DEEP FOREST RELAY</p>
         <p>Color Profile: SKY_BLUE_16BIT</p>
         <p>Paired Host: Ami-woniiiii (Node #07)</p>
-        <p style="color: #7dd3fc;">ALERT: Evan drifted past the pine boundary — unknown radio humming inside the woods.</p>
+        <p style="color: #7dd3fc;">ALERT: Evan wandered past North Creek into the pines — lookout cabin radio humming.</p>
       </div>
       <div>
         <button class="btn" style="background: #102a43; color: #e0f2fe; border-color: #7dd3fc;" onclick="skipP2Boot()">Skip Boot &gt;&gt;</button>
@@ -821,13 +817,13 @@
     <div id="p2-login">
       <div class="login-top-bar">
         <span style="font-size: 25px;"><b>acai-exe</b> OS</span>
-        <span>Part 2 // Forest Build</span>
+        <span>Part 2 // 6 Chapters</span>
       </div>
 
       <div class="login-split">
         <div class="login-left" style="color: #102a43;">
           <div style="font-size: 36px; font-weight: bold; color: #ffffff; text-shadow: 2px 2px #2b648f;">acai-exe</div>
-          <p style="margin-top: 6px;">Sign in to <b>Evan's</b> linked laptop</p>
+          <p style="margin-top: 6px;">Sign in to <b>Evan's</b> light blue laptop</p>
         </div>
 
         <div class="login-divider"></div>
@@ -844,7 +840,7 @@
                 <button class="btn" onclick="toggleP2Hint()">?</button>
               </div>
               <p id="p2-hint" style="display: none; color: #2b648f; font-size: 17px; margin: 8px 0 0 0;">
-                Hint: the 5-member boy group who sings ACAI (lowercase)!
+                Hint: 5-member group who released ACAI (lowercase).
               </p>
               <p id="p2-err" style="color: #9e1946; font-size: 18px; margin: 6px 0 0 0;"></p>
             </div>
@@ -871,6 +867,14 @@
         <div class="pixel-box">CAM</div>
         <span class="icon-label">Forest_Cam</span>
       </div>
+      <div class="icon" onclick="openApp('p2-sig-win')">
+        <div class="pixel-box">FRQ</div>
+        <span class="icon-label">Signal_Log</span>
+      </div>
+      <div class="icon" onclick="openApp('p2-scratch-win')">
+        <div class="pixel-box">DEL</div>
+        <span class="icon-label">Scratch_Pad</span>
+      </div>
       <div class="icon" onclick="openApp('p2-trail-win')">
         <div class="pixel-box">TXT</div>
         <span class="icon-label">trail_log</span>
@@ -878,6 +882,18 @@
       <div id="tape-icon" class="icon" style="display: none;" onclick="openApp('p2-tape-win')">
         <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">REC</div>
         <span class="icon-label" style="background: #0b1f33; color: #bae6fd;">cabin_tape</span>
+      </div>
+      <div id="dish-icon" class="icon" style="display: none;" onclick="openApp('p2-dish-win')">
+        <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">ANT</div>
+        <span class="icon-label" style="background: #0b1f33; color: #bae6fd;">dish_align</span>
+      </div>
+      <div id="draft-icon" class="icon" style="display: none;" onclick="openApp('p2-draft-win')">
+        <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">MSG</div>
+        <span class="icon-label" style="background: #0b1f33; color: #bae6fd;">crush_draft</span>
+      </div>
+      <div id="loop-icon" class="icon" style="display: none;" onclick="openApp('p2-loop-win')">
+        <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">SYS</div>
+        <span class="icon-label" style="background: #0b1f33; color: #bae6fd;">weather_loop</span>
       </div>
       <div id="switch-icon" class="icon" style="display: none;" onclick="openApp('p2-switch-win')">
         <div class="pixel-box" style="background: #0b1f33; color: #7dd3fc; border-color: #7dd3fc;">PWR</div>
@@ -891,11 +907,11 @@
         <button class="close-btn" onclick="closeApp('p2-brief-win')">X</button>
       </div>
       <div class="window-body" style="text-align: left;">
-        <p><b>PART 2: LOST IN THE PINES (3 LOCKS)</b></p>
-        <p><b>Evan</b> took a wrong turn into the deep forest and stumbled onto an old fire-lookout cabin humming with static. His laptop is bridged directly to <b>Ami</b> — find out what's running inside the cabin.</p>
-        <p id="p2-status" style="color: #2b648f;">Progress: Step 1 of 3 (Unlock trail_log)</p>
+        <p><b>PART 2: ACAI-EXE (6 CHAPTERS)</b></p>
+        <p><b>Evan</b> got lost deep in the forest and climbed into an old fire-lookout cabin buzzing with static. Every lock combines clues from separate desktop apps while <b>Ami</b> stays linked on Node #07.</p>
+        <p id="p2-status" style="color: #2b648f;">Progress: Chapter 1 of 6 (Unlock trail_log)</p>
         <div style="text-align: center;">
-          <button class="btn" onclick="closeApp('p2-brief-win')">Explore Desktop</button>
+          <button class="btn" onclick="closeApp('p2-brief-win')">Start Chapter 1</button>
         </div>
       </div>
     </div>
@@ -907,13 +923,13 @@
       </div>
       <div class="window-body">
         <div id="p2-chat-log" class="chat-box">
-          <p><b>Ami-woniiiii🪽:</b> evan wait i'm connected to your blue screen! why are you surrounded by pine trees??</p>
-          <p><b>evan_coer:</b> got turned around in the woods and found a wooden lookout cabin buzzing like a giant speaker</p>
-          <p><b>Ami-woniiiii🪽:</b> my rooftop antenna shows the cabin dish pointing <b>east</b>! check Forest_Cam for the door number too</p>
+          <p><b>Ami-woniiiii🪽:</b> evan!! i'm still bridged to your blue screen! please tell me you're safe in the trees</p>
+          <p><b>evan_coer:</b> kinda lost ngl, only came out this way cuz i wanted to return the hairclip you dropped near the creek</p>
+          <p><b>Ami-woniiiii🪽:</b> ...ok stop you're actually making me blush rn. tree marker <b>319</b> is right by that lookout cabin</p>
         </div>
         <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
-          <button class="btn" onclick="p2Chat('faves')">Ask Ami: "who are my faves again?"</button>
-          <button class="btn" onclick="p2Chat('dish')">Ask Ami: "which way is the dish?"</button>
+          <button class="btn" onclick="p2Chat('dish')">Ask about the antenna</button>
+          <button class="btn" onclick="p2Chat('post')">Ask about her Wonderland post</button>
         </div>
       </div>
     </div>
@@ -925,11 +941,12 @@
       </div>
       <div class="window-body" style="text-align: left;">
         <div class="retro-card">
-          <b>Group:</b> CORTIS<br>
+          <b>Group:</b> CORTIS (5 members)<br>
           <b>Evan's faves:</b> Juhoon &amp; Keonho<br>
-          <b>Now playing:</b> ACAI
+          <b>Featured Track:</b> ACAI<br>
+          <b>GREENGREEN EP date:</b> May 4 (0504)
         </div>
-        <p>Saved note: "painted my desktop light blue so it matches the clear sky above the trees."</p>
+        <p>Playlist note: "made this mix light blue like the sky — sharing headphones with Ami tomorrow if I stop chickening out."</p>
       </div>
     </div>
 
@@ -940,74 +957,178 @@
       </div>
       <div class="window-body" style="text-align: left;">
         <div class="retro-card">
-          <b>FRAME #01 — TIMBER CABIN</b><br>
-          Rain-soaked stairs leading up to a steel door stenciled with unit number <b>42</b>. A tiny light blue LED blinks beside the lock.
+          <b>FRAME #01 — 03:51 AM (0351)</b><br>
+          Wet wooden stairs rising into mist. Steel hatch stamped with cabin number <b>42</b>. A pale blue indicator blinks beside the key slot.
         </div>
       </div>
     </div>
 
+    <div id="p2-sig-win" class="window app-window">
+      <div class="title-bar">
+        <span>Signal_Log // Roof Meter</span>
+        <button class="close-btn" onclick="closeApp('p2-sig-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div class="retro-card">
+          <b>Carrier Spike:</b> <b>148</b> MHz<br>
+          <b>Paired Node:</b> <b>07</b><br>
+          <b>Source:</b> Automated lookout weather tape stuck on repeat.
+        </div>
+      </div>
+    </div>
+
+    <div id="p2-scratch-win" class="window app-window">
+      <div class="title-bar">
+        <span>Scratch_Pad // Deleted</span>
+        <button class="close-btn" onclick="closeApp('p2-scratch-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div class="retro-card">
+          <b>relay_math.tmp</b><br>
+          Phase offset check: 29 x 13 = ???
+        </div>
+        <div class="retro-card">
+          <b>note_to_self.tmp</b><br>
+          stop erasing the draft message to ami every time she comes online.
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 1 -->
     <div id="p2-trail-win" class="window app-window">
       <div class="title-bar">
-        <span>trail_log.txt</span>
+        <span>trail_log.txt // Ch. 1</span>
         <button class="close-btn" onclick="closeApp('p2-trail-win')">X</button>
       </div>
       <div class="window-body" style="text-align: left;">
         <div id="trail-lock" class="retro-card">
-          <b>ENTRY LOCKED</b>
-          <p style="margin: 6px 0;">Format: (Evan's first fave: Juhoon)-(cabin door #)</p>
+          <b>LOCKED ENTRY</b>
+          <p style="margin: 6px 0;">Format: (first fave)-(cabin #)-(tree marker #)</p>
           <div style="display: flex; gap: 6px;">
-            <input type="text" id="trail-pw" placeholder="name-00" style="flex: 1;">
+            <input type="text" id="trail-pw" placeholder="xxx-00-000" style="flex: 1;">
             <button class="btn" onclick="unlockTrail()">Unlock</button>
           </div>
           <p id="trail-err" style="color: #9e1946; margin: 6px 0 0 0;"></p>
         </div>
         <div id="trail-open" class="horror-card" style="display: none;">
-          <b>INSIDE CABIN 42:</b><br>
-          Nobody lives here — it's an old weather relay that got stuck repeating a loud loop over Node #07. That's what scrambled the whole forest tonight! Open <b>cabin_tape</b> on the desktop.
+          <b>CABIN DOOR UNLATCHED:</b><br>
+          Inside, an old tape deck spins by itself beside a fogged-up window. Unlock <b>cabin_tape</b> next.
         </div>
       </div>
     </div>
 
+    <!-- Chapter 2 -->
     <div id="p2-tape-win" class="window app-window">
       <div class="title-bar" style="background-color: #0b1f33;">
-        <span>cabin_tape.wav</span>
+        <span>cabin_tape.wav // Ch. 2</span>
         <button class="close-btn" onclick="closeApp('p2-tape-win')">X</button>
       </div>
       <div class="window-body" style="text-align: left;">
         <div id="tape-lock" class="horror-card">
-          <b>REEL LOCKED</b>
-          <p style="margin: 6px 0;">Format: (Evan's second fave: Keonho)-(dish direction from Ami_Link)</p>
+          <b>REEL ENCRYPTED</b>
+          <p style="margin: 6px 0;">Format: (second fave)-(dish direction)-(2-digit node)</p>
           <div style="display: flex; gap: 6px;">
-            <input type="text" id="tape-pw" placeholder="name-dir" style="flex: 1;">
+            <input type="text" id="tape-pw" placeholder="xxx-xxxx-00" style="flex: 1;">
             <button class="btn" onclick="unlockTape()">Play</button>
           </div>
           <p id="tape-err" style="margin: 6px 0 0 0;"></p>
         </div>
         <div id="tape-open" class="horror-card" style="display: none;">
-          <b>TAPE TRANSCRIPT:</b><br>
-          "Automated loop active. To shut off the rogue broadcast without losing the voice link to Node #07, enter <b>acai-off</b> inside <b>tower_switch</b>."
+          <b>REEL AUDIO:</b><br>
+          Static clears just enough to hear Ami laugh on the line: "okay don't hang up on me while you fix the roof dish." Open <b>dish_align</b>.
         </div>
       </div>
     </div>
 
+    <!-- Chapter 3 -->
+    <div id="p2-dish-win" class="window app-window">
+      <div class="title-bar" style="background-color: #0b1f33;">
+        <span>dish_align.cfg // Ch. 3</span>
+        <button class="close-btn" onclick="closeApp('p2-dish-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div id="dish-lock" class="horror-card">
+          <b>ROOF CALIBRATION</b>
+          <p style="margin: 6px 0;">Format: (MHz spike)-(4-digit Forest_Cam time)</p>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="dish-pw" placeholder="000-0000" style="flex: 1;">
+            <button class="btn" onclick="unlockDish()">Align</button>
+          </div>
+          <p id="dish-err" style="margin: 6px 0 0 0;"></p>
+        </div>
+        <div id="dish-open" class="horror-card" style="display: none;">
+          <b>DISH LOCKED:</b><br>
+          Syncing the roof dish accidentally pulled an unsent message out of Evan's hidden folder: <b>crush_draft</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 4 -->
+    <div id="p2-draft-win" class="window app-window">
+      <div class="title-bar" style="background-color: #0b1f33;">
+        <span>crush_draft.msg // Ch. 4</span>
+        <button class="close-btn" onclick="closeApp('p2-draft-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div id="draft-lock" class="horror-card">
+          <b>PRIVATE DRAFT</b>
+          <p style="margin: 6px 0;">Format: (recipient first name)-(cabin #)-(MMDD EP date)</p>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="draft-pw" placeholder="xxx-00-0000" style="flex: 1;">
+            <button class="btn" onclick="unlockDraft()">Read</button>
+          </div>
+          <p id="draft-err" style="margin: 6px 0 0 0;"></p>
+        </div>
+        <div id="draft-open" class="retro-card" style="display: none;">
+          <b>UNSENT TO AMI:</b><br>
+          "hey i saw your Wonderland post abt thinking of someone... lowkey hoping it was me. walk home with me after school?"<br>
+          <i>(Ami on Node #07: "...it was literally you idiot. now unlock weather_loop!")</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 5 -->
+    <div id="p2-loop-win" class="window app-window">
+      <div class="title-bar" style="background-color: #0b1f33;">
+        <span>weather_loop.sys // Ch. 5</span>
+        <button class="close-btn" onclick="closeApp('p2-loop-win')">X</button>
+      </div>
+      <div class="window-body" style="text-align: left;">
+        <div id="loop-lock" class="horror-card">
+          <b>PHASE OVERRIDE</b>
+          <p style="margin: 6px 0;">Format: (Scratch_Pad product)-(dish direction)</p>
+          <div style="display: flex; gap: 6px;">
+            <input type="text" id="loop-pw" placeholder="000-xxxx" style="flex: 1;">
+            <button class="btn" onclick="unlockLoop()">Bypass</button>
+          </div>
+          <p id="loop-err" style="margin: 6px 0 0 0;"></p>
+        </div>
+        <div id="loop-open" class="horror-card" style="display: none;">
+          <b>LOOP BYPASSED:</b><br>
+          Main breaker exposed inside <b>tower_switch</b>. One last string kills the rogue transmitter without cutting Ami's line.
+        </div>
+      </div>
+    </div>
+
+    <!-- Chapter 6 -->
     <div id="p2-switch-win" class="window app-window">
       <div class="title-bar" style="background-color: #0b1f33;">
-        <span>tower_switch.exe</span>
+        <span>tower_switch.exe // Ch. 6</span>
         <button class="close-btn" onclick="closeApp('p2-switch-win')">X</button>
       </div>
       <div class="window-body" style="text-align: left;">
         <div id="switch-lock" class="horror-card">
-          <b>ROGUE TRANSMITTER BREAKER</b>
-          <p style="margin: 6px 0;">Enter breaker command from cabin_tape:</p>
+          <b>FINAL BREAKER</b>
+          <p style="margin: 6px 0;">Format: acai-(first fave)-(second fave)-off</p>
           <div style="display: flex; gap: 6px;">
-            <input type="text" id="switch-pw" placeholder="word-word" style="flex: 1;">
+            <input type="text" id="switch-pw" placeholder="word-name-name-off" style="flex: 1;">
             <button class="btn" onclick="unlockSwitch()">Flip Switch</button>
           </div>
           <p id="switch-err" style="margin: 6px 0 0 0;"></p>
         </div>
         <div id="switch-open" class="retro-card" style="display: none;">
           <b>ENDING: ABOVE THE TREELINE</b><br>
-          The hum dies out all at once and the forest goes dead quiet. Instead of heading back down in the dark, Evan climbs onto the lookout deck, brews a thermos of tea, and stays on the clear tower radio with Ami watching the sky turn pale blue over the pines.
+          The hum dies out all at once and the forest goes completely still. Instead of heading back down in the dark, Evan sits out on the wooden lookout deck watching the sky turn light blue over the pines, keeping Ami's hairclip safe in his pocket while the two of them stay talking on the clear tower radio until morning.
           <div style="margin-top: 10px;">
             <button class="btn" onclick="backToPart1()">&lt;&lt; Back to Magnetic-XD OS</button>
           </div>
@@ -1110,154 +1231,4 @@
     }
 
     function replyUnknown() {
-      addMsg('chat-log-unknown', 'you', 'how do we find her?!');
-      addMsg('chat-log-unknown', 'unknown_user❓', 'Use september2024 on vault.zip to recover her last GPS log.');
-    }
-
-    function replyMom() {
-      addMsg('chat-log-mom', 'you', 'where do I find the node?');
-      addMsg('chat-log-mom', 'Mom', 'Open Wonder-link! Combine node07 and 0314 with a dash.');
-    }
-
-    function replyRanger() {
-      addMsg('chat-log-ranger', 'you', 'how do I do 43 x 11 fast?');
-      addMsg('chat-log-ranger', 'ranger_04', 'Add 4 + 3 = 7 and put it between 4 and 3 -> 473.');
-    }
-
-    function unlockDiary() {
-      const val = document.getElementById('diary-pw').value.trim().toLowerCase();
-      if (val === '5-ive-07') {
-        document.getElementById('diary-lock-box').style.display = 'none';
-        document.getElementById('diary-entry-2').style.display = 'block';
-        document.getElementById('part1-root').classList.add('glitch-mode');
-        document.getElementById('vault-icon').style.display = 'block';
-        document.getElementById('unknown-tab').style.display = 'inline-block';
-        document.getElementById('chapter-status').textContent = 'Current Progress: Chapter 2 of 4 (Unlock vault.zip)';
-      } else {
-        document.getElementById('diary-err').textContent = 'Nope! Try (members)-(track 3 artist)-(lucky number).';
-      }
-    }
-
-    function unlockVault() {
-      const val = document.getElementById('vault-pw').value.trim().toLowerCase();
-      if (val === 'september2024') {
-        document.getElementById('vault-lock-box').style.display = 'none';
-        document.getElementById('vault-unlocked').style.display = 'block';
-        document.getElementById('radar-icon').style.display = 'block';
-        document.getElementById('mom-tab').style.display = 'inline-block';
-        document.getElementById('ranger-tab').style.display = 'inline-block';
-        document.getElementById('chapter-status').textContent = 'Current Progress: Chapter 3 of 4 (Trace radar.exe)';
-      } else {
-        document.getElementById('vault-err').textContent = 'Wrong code! Use lowercase month + 4-digit year.';
-      }
-    }
-
-    function unlockRadar() {
-      const val = document.getElementById('radar-pw').value.trim().toLowerCase();
-      if (val === 'node07-0314') {
-        document.getElementById('radar-lock-box').style.display = 'none';
-        document.getElementById('radar-unlocked').style.display = 'block';
-        document.getElementById('relay-icon').style.display = 'block';
-        document.getElementById('chapter-status').textContent = 'Current Progress: Chapter 4 of 4 (Send relay.log beacon)';
-      } else {
-        document.getElementById('radar-err').textContent = 'Signal mismatch! Check Wonder-link for node and ping time.';
-      }
-    }
-
-    function unlockRelay() {
-      const val = document.getElementById('relay-pw').value.trim();
-      if (val === '19-473') {
-        document.getElementById('relay-lock-box').style.display = 'none';
-        document.getElementById('relay-unlocked').style.display = 'block';
-        document.getElementById('part1-root').classList.remove('glitch-mode');
-        document.getElementById('chapter-status').textContent = 'Case Solved! Ami was found safe at North Creek Overlook.';
-        document.getElementById('news-alert-box').className = 'retro-card';
-        document.getElementById('news-alert-box').innerHTML = '<b>UPDATE — FOUND SAFE</b><br>AMI M. was located near North Creek Overlook thanks to the rescue beacon sent from her PC.';
-        document.getElementById('news-status-text').innerHTML = '<b>Status:</b> Reunited with family.';
-      } else {
-        document.getElementById('relay-err').textContent = 'Beacon rejected! Format is (day)-(43 x 11).';
-      }
-    }
-
-    /* ================= PART 2: ACAI-EXE LOGIC ================= */
-    function launchPart2() {
-      document.getElementById('part1-root').style.display = 'none';
-      document.getElementById('part2-root').classList.add('active');
-    }
-
-    function backToPart1() {
-      document.getElementById('part2-root').classList.remove('active');
-      document.getElementById('part1-root').style.display = 'block';
-    }
-
-    function skipP2Boot() {
-      document.getElementById('p2-boot').style.display = 'none';
-    }
-
-    function toggleP2Hint() {
-      const h = document.getElementById('p2-hint');
-      h.style.display = h.style.display === 'none' ? 'block' : 'none';
-    }
-
-    function unlockPart2() {
-      const val = document.getElementById('p2-pw-input').value.trim().toLowerCase();
-      if (val === 'cortis') {
-        document.getElementById('p2-login').style.display = 'none';
-        openApp('p2-brief-win');
-      } else {
-        document.getElementById('p2-err').textContent = 'Wrong password! Click ? for a hint.';
-      }
-    }
-
-    document.getElementById('p2-pw-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') unlockPart2();
-    });
-
-    function p2Chat(topic) {
-      if (topic === 'faves') {
-        addMsg('p2-chat-log', 'Ami-woniiiii🪽', 'your two CORTIS faves are Juhoon and Keonho!');
-      } else {
-        addMsg('p2-chat-log', 'Ami-woniiiii🪽', 'the dish points east — type east after the dash!');
-      }
-    }
-
-    function unlockTrail() {
-      const val = document.getElementById('trail-pw').value.trim().toLowerCase();
-      if (val === 'juhoon-42') {
-        document.getElementById('trail-lock').style.display = 'none';
-        document.getElementById('trail-open').style.display = 'block';
-        document.getElementById('part2-root').classList.add('tower-mode');
-        document.getElementById('tape-icon').style.display = 'block';
-        document.getElementById('p2-status').textContent = 'Progress: Step 2 of 3 (Play cabin_tape)';
-      } else {
-        document.getElementById('trail-err').textContent = 'Try juhoon-42 (check Forest_Cam).';
-      }
-    }
-
-    function unlockTape() {
-      const val = document.getElementById('tape-pw').value.trim().toLowerCase();
-      if (val === 'keonho-east' || val === 'keono-east') {
-        document.getElementById('tape-lock').style.display = 'none';
-        document.getElementById('tape-open').style.display = 'block';
-        document.getElementById('switch-icon').style.display = 'block';
-        document.getElementById('p2-status').textContent = 'Progress: Step 3 of 3 (Flip tower_switch)';
-      } else {
-        document.getElementById('tape-err').textContent = 'Use keonho (or keono) + east.';
-      }
-    }
-
-    function unlockSwitch() {
-      const val = document.getElementById('switch-pw').value.trim().toLowerCase();
-      if (val === 'acai-off') {
-        document.getElementById('switch-lock').style.display = 'none';
-        document.getElementById('switch-open').style.display = 'block';
-        document.getElementById('part2-root').classList.remove('tower-mode');
-        document.getElementById('part2-root').classList.add('dawn-mode');
-        document.getElementById('p2-status').textContent = 'Ending Unlocked: Above the Treeline';
-      } else {
-        document.getElementById('switch-err').textContent = 'Check cabin_tape for the breaker command.';
-      }
-    }
-  </script>
-</body>
-</html>
+      addMsg('
